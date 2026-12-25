@@ -98,4 +98,4 @@ Hypotheses (consistent with, not proven by, the above):
 
 Figures: q3_v2_glyph_examples.png, q3_v2_profile_accuracy.png, q3_v2_per_class.png, q3_v2_confidence.png, q3_v2_success_examples.png, q3_v2_failure_examples.png, q3_v2_kaggle_gap.png. JSON: q3_v2_confusion_analysis.json, q3_v2_kaggle_gap.json, q3_v2_leakage_checks.json.
 
-AI assistance disclosure: drafted with AI assistance from measured outputs of shared/q3_v2_analysis.py.
+AI assistance disclosure: drafted with AI assistance from measured outputs of scripts/q3_v2_analysis.py.
