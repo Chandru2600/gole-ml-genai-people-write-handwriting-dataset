@@ -54,9 +54,10 @@ npm install @gole-number-system/gole-core
 `npm install` creates `node_modules/`; the GoleStandard PUA font is
 resolved from its `@esetu-solutions/gole-number-system-fonts`
 dependency (or set `GOLE_PUA_TTF`). The font file is never bundled
-here. Reference glyphs for the collection app are already in
-`app/reference/` (unmodified renders with attribution); regenerate
-them with `python scripts/make_reference_glyphs.py` if needed.
+here. Reference glyphs for the collection app are generated into
+`app/reference/` (unmodified renders with attribution, see
+`app/reference/ATTRIBUTION.md`); run
+`python scripts/make_reference_glyphs.py` once before first use.
 
 Dataset and fonts (neither is redistributed here):
 
