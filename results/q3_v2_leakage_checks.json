@@ -1,0 +1,121 @@
+{
+  "genuine_writers": 0,
+  "synthetic_profiles": 30,
+  "exact_duplicate_samples_sha256": {
+    "duplicate_hash_groups": 0,
+    "samples_involved": 0,
+    "uint8_quantised_duplicate_groups": 0
+  },
+  "profile_overlap_across_splits": {
+    "train_vs_validation": [],
+    "train_vs_test": [],
+    "validation_vs_test": []
+  },
+  "identical_style_configs": {
+    "exact_duplicate_config_rows": 0,
+    "closest_cross_split_configs": {
+      "train_vs_test": {
+        "min_standardised_param_distance": 2.4374910146528848,
+        "closest_pair": [
+          "SYN013",
+          "SYN030"
+        ]
+      },
+      "train_vs_validation": {
+        "min_standardised_param_distance": 3.135007113092657,
+        "closest_pair": [
+          "SYN014",
+          "SYN025"
+        ]
+      },
+      "validation_vs_test": {
+        "min_standardised_param_distance": 3.2337052531732766,
+        "closest_pair": [
+          "SYN024",
+          "SYN030"
+        ]
+      }
+    }
+  },
+  "near_duplicate_phash16x16_256bit": {
+    "train_vs_test": {
+      "pairs_compared": 26250000,
+      "phash16x16_hamming_le_counts": {
+        "0": 5,
+        "10": 4257,
+        "20": 74105,
+        "30": 555207
+      },
+      "per_sample_min_hamming_min": 0,
+      "per_sample_min_hamming_median": 12.0,
+      "same_class_min_hamming_min": 0,
+      "same_class_min_hamming_median": 13.0
+    },
+    "train_vs_validation": {
+      "pairs_compared": 21000000,
+      "phash16x16_hamming_le_counts": {
+        "0": 0,
+        "10": 2479,
+        "20": 52425,
+        "30": 399684
+      },
+      "per_sample_min_hamming_min": 1,
+      "per_sample_min_hamming_median": 12.0,
+      "same_class_min_hamming_min": 1,
+      "same_class_min_hamming_median": 12.0
+    },
+    "validation_vs_test": {
+      "pairs_compared": 5000000,
+      "phash16x16_hamming_le_counts": {
+        "0": 0,
+        "10": 341,
+        "20": 14311,
+        "30": 126278
+      },
+      "per_sample_min_hamming_min": 4,
+      "per_sample_min_hamming_median": 23.0,
+      "same_class_min_hamming_min": 4,
+      "same_class_min_hamming_median": 24.0
+    }
+  },
+  "near_duplicate_pixel_cosine_test_to_train": {
+    "max_cosine": 0.9851155281066895,
+    "median_best_cosine": 0.9004614949226379,
+    "samples_best_cosine_gt_0.99": 0,
+    "samples_best_cosine_gt_0.98": 7,
+    "samples_best_cosine_gt_0.95": 408,
+    "nearest_train_label_matches": 2027,
+    "n_test": 2500
+  },
+  "label_integrity": {
+    "csv_rows": 15000,
+    "csv_npz_mismatches": 0,
+    "per_class_count_min": 150,
+    "per_class_count_max": 150,
+    "per_profile_per_class_min": 5,
+    "per_profile_per_class_max": 5,
+    "ink_fraction_min": 0.0205078125,
+    "ink_fraction_max": 0.279296875,
+    "samples_outside_ink_0.02_0.45": 0,
+    "non_finite_pixels": 0,
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "template_match_agreement_vs_printed_reference": {
+      "synthetic_test": {
+        "n": 2500,
+        "agreement": 0.552
+      },
+      "synthetic_train_sample_all": {
+        "n": 10500,
+        "agreement": 0.6468571428571429
+      },
+      "kaggle_test": {
+        "n": 256,
+        "agreement": 0.921875
+      },
+      "note": "Nearest printed-reference template by cosine; a label sanity check only, not a recogniser."
+    }
+  }
+}

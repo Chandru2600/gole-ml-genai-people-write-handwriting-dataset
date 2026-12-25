@@ -1,0 +1,650 @@
+{
+  "genuine_writers": 0,
+  "note": "Virtual writers are synthetic style profiles, NOT human volunteers. No identities/consent/signatures simulated.",
+  "profiles_SYN001_030": [
+    {
+      "profile_id": "SYN001",
+      "style_descriptor": "strong right slant, thick pen, shaky/irregular curves, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN002",
+      "style_descriptor": "strong left slant, medium pen, angular/steady, disconnected strokes, rough pen texture, heavy pressure",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN003",
+      "style_descriptor": "strong left slant, thick pen, angular/steady, rough pen texture, heavy pressure, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN004",
+      "style_descriptor": "strong left slant, thick pen, shaky/irregular curves, rough pen texture",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN005",
+      "style_descriptor": "strong right slant, medium pen, shaky/irregular curves, disconnected strokes, heavy pressure, uneven baseline",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN006",
+      "style_descriptor": "left slant, medium pen, angular/steady, disconnected strokes, light/inconsistent pressure, uneven baseline, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN007",
+      "style_descriptor": "left slant, thin pen, rounded/loose curves, disconnected strokes, light/inconsistent pressure, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN008",
+      "style_descriptor": "left slant, medium pen, rounded/loose curves, light/inconsistent pressure",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN009",
+      "style_descriptor": "strong left slant, thick pen, shaky/irregular curves, disconnected strokes, rough pen texture, light/inconsistent pressure, uneven proportions",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN010",
+      "style_descriptor": "left slant, thick pen, angular/steady, disconnected strokes, heavy pressure",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN011",
+      "style_descriptor": "strong right slant, thick pen, rounded/loose curves, disconnected strokes",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN012",
+      "style_descriptor": "right slant, thin pen, angular/steady, disconnected strokes",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN013",
+      "style_descriptor": "left slant, medium pen, angular/steady, light/inconsistent pressure, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN014",
+      "style_descriptor": "left slant, thick pen, angular/steady",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN015",
+      "style_descriptor": "right slant, thick pen, rounded/loose curves, disconnected strokes, uneven proportions",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN016",
+      "style_descriptor": "strong right slant, thin pen, shaky/irregular curves",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN017",
+      "style_descriptor": "right slant, thick pen, rounded/loose curves, disconnected strokes, light/inconsistent pressure",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN018",
+      "style_descriptor": "strong right slant, thick pen, shaky/irregular curves, disconnected strokes, light/inconsistent pressure, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN019",
+      "style_descriptor": "right slant, medium pen, shaky/irregular curves",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN020",
+      "style_descriptor": "strong right slant, thin pen, shaky/irregular curves, disconnected strokes, heavy pressure, uneven proportions, uneven baseline",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN021",
+      "style_descriptor": "left slant, thin pen, shaky/irregular curves, disconnected strokes, rough pen texture, uneven baseline, tilted writing",
+      "split": "train",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN022",
+      "style_descriptor": "strong left slant, thick pen, rounded/loose curves, light/inconsistent pressure",
+      "split": "validation",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN023",
+      "style_descriptor": "strong left slant, thick pen, angular/steady, disconnected strokes, rough pen texture, light/inconsistent pressure",
+      "split": "validation",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN024",
+      "style_descriptor": "strong left slant, thick pen, rounded/loose curves, disconnected strokes, light/inconsistent pressure, uneven baseline",
+      "split": "validation",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN025",
+      "style_descriptor": "left slant, thick pen, angular/steady, heavy pressure, tilted writing",
+      "split": "validation",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN026",
+      "style_descriptor": "left slant, medium pen, rounded/loose curves, disconnected strokes, light/inconsistent pressure, uneven baseline, tilted writing",
+      "split": "test",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN027",
+      "style_descriptor": "strong right slant, thin pen, shaky/irregular curves, disconnected strokes, light/inconsistent pressure, uneven baseline",
+      "split": "test",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN028",
+      "style_descriptor": "right slant, medium pen, shaky/irregular curves, disconnected strokes, light/inconsistent pressure, uneven proportions",
+      "split": "test",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN029",
+      "style_descriptor": "strong right slant, thick pen, angular/steady",
+      "split": "test",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    },
+    {
+      "profile_id": "SYN030",
+      "style_descriptor": "strong left slant, medium pen, angular/steady, light/inconsistent pressure, uneven proportions",
+      "split": "test",
+      "samples": 500,
+      "classes": 100,
+      "variations_per_class": 5
+    }
+  ],
+  "unseen_profiles_SYN031_035": [
+    {
+      "profile_id": "SYN031",
+      "archetype": "neat / careful",
+      "style_descriptor": "upright, medium pen, angular/steady, heavy pressure",
+      "samples": 500
+    },
+    {
+      "profile_id": "SYN032",
+      "archetype": "fast, right-slant, thin pen",
+      "style_descriptor": "strong right slant, thin pen, rounded/loose curves, disconnected strokes",
+      "samples": 500
+    },
+    {
+      "profile_id": "SYN033",
+      "archetype": "shaky, irregular curves",
+      "style_descriptor": "upright, medium pen, shaky/irregular curves, rough pen texture",
+      "samples": 500
+    },
+    {
+      "profile_id": "SYN034",
+      "archetype": "thick pen, heavy pressure",
+      "style_descriptor": "right slant, thick pen, angular/steady, heavy pressure",
+      "samples": 500
+    },
+    {
+      "profile_id": "SYN035",
+      "archetype": "left-slant, disconnected strokes, uneven baseline",
+      "style_descriptor": "strong left slant, thin pen, rounded/loose curves, disconnected strokes, rough pen texture, light/inconsistent pressure, uneven proportions, uneven baseline",
+      "samples": 500
+    }
+  ],
+  "dataset": {
+    "total_SYN001_030": 15000,
+    "unseen_SYN031_035": 2500,
+    "qc_ink_range": [
+      0.02,
+      0.45
+    ],
+    "unseen_qc_rejects_regenerated": 487,
+    "unseen_ink_fraction_mean": 0.110524609375,
+    "unseen_ink_fraction_min": 0.0205078125,
+    "unseen_ink_fraction_max": 0.24609375,
+    "split": "train SYN001-021 / validation SYN022-025 / test SYN026-030 / completely unseen SYN031-035 (never used in training or model selection)"
+  },
+  "diversity": {
+    "parameter_spread": {
+      "slant": {
+        "SYN001-030_min": -0.224,
+        "SYN001-030_max": 0.2499,
+        "SYN001-030_std": 0.1671261888181768,
+        "SYN001-035_min": -0.23,
+        "SYN001-035_max": 0.2499
+      },
+      "stroke_thickness_delta": {
+        "SYN001-030_min": -2.0,
+        "SYN001-030_max": 3.0,
+        "SYN001-030_std": 1.6629959577688564,
+        "SYN001-035_min": -2.0,
+        "SYN001-035_max": 3.0
+      },
+      "scale_x": {
+        "SYN001-030_min": 0.8504,
+        "SYN001-030_max": 1.1346,
+        "SYN001-030_std": 0.08852876870762909,
+        "SYN001-035_min": 0.8504,
+        "SYN001-035_max": 1.1346
+      },
+      "scale_y": {
+        "SYN001-030_min": 0.8591,
+        "SYN001-030_max": 1.1453,
+        "SYN001-030_std": 0.08905453360472759,
+        "SYN001-035_min": 0.8591,
+        "SYN001-035_max": 1.1453
+      },
+      "rotation_deg": {
+        "SYN001-030_min": -7.951,
+        "SYN001-030_max": 7.065,
+        "SYN001-030_std": 4.788647399376525,
+        "SYN001-035_min": -7.951,
+        "SYN001-035_max": 7.065
+      },
+      "elastic_strength_px": {
+        "SYN001-030_min": 2.922,
+        "SYN001-030_max": 8.872,
+        "SYN001-030_std": 1.911036700909279,
+        "SYN001-035_min": 2.2,
+        "SYN001-035_max": 8.872
+      },
+      "ink_intensity": {
+        "SYN001-030_min": 0.5533,
+        "SYN001-030_max": 0.9964,
+        "SYN001-030_std": 0.13987250480348165,
+        "SYN001-035_min": 0.5533,
+        "SYN001-035_max": 1.0
+      },
+      "baseline_shift_px": {
+        "SYN001-030_min": -9.098,
+        "SYN001-030_max": 9.884,
+        "SYN001-030_std": 5.458020813445108,
+        "SYN001-035_min": -9.098,
+        "SYN001-035_max": 9.884
+      },
+      "ink_gap_probability": {
+        "SYN001-030_min": 0.0146,
+        "SYN001-030_max": 0.337,
+        "SYN001-030_std": 0.09624405690165438,
+        "SYN001-035_min": 0.0,
+        "SYN001-035_max": 0.34
+      },
+      "edge_roughness_sigma": {
+        "SYN001-030_min": 0.34,
+        "SYN001-030_max": 10.993,
+        "SYN001-030_std": 2.8993761627862873,
+        "SYN001-035_min": 0.34,
+        "SYN001-035_max": 11.0
+      }
+    },
+    "same_class_cosine_within_profile": {
+      "mean": 0.8419275834932923,
+      "std": 0.1189378518683294,
+      "n_pairs_sampled": 4000
+    },
+    "same_class_cosine_across_profiles": {
+      "mean": 0.6063106601014734,
+      "std": 0.14116616779343627,
+      "n_pairs_sampled": 4000
+    },
+    "profile_centroid_cosine": {
+      "min": 0.6750298738479614,
+      "mean": 0.8311870098114014,
+      "max": 0.9943287372589111,
+      "most_dissimilar_pair": [
+        "SYN020",
+        "SYN030"
+      ]
+    },
+    "interpretation": "Across-profile same-class similarity is materially lower than within-profile, i.e. profiles are recognisably different styles, not jitter around one style."
+  },
+  "unseen_evaluation": {
+    "A1_kaggle_printed_only": {
+      "n": 2500,
+      "pair_acc": 0.598,
+      "main_acc": 0.6568,
+      "modifier_acc": 0.7092,
+      "errors": 1005,
+      "mean_confidence": 0.7902302742004395,
+      "per_profile": {
+        "SYN031": {
+          "archetype": "neat / careful",
+          "pair_acc": 0.994,
+          "errors": 3
+        },
+        "SYN032": {
+          "archetype": "fast, right-slant, thin pen",
+          "pair_acc": 0.04,
+          "errors": 480
+        },
+        "SYN033": {
+          "archetype": "shaky, irregular curves",
+          "pair_acc": 0.934,
+          "errors": 33
+        },
+        "SYN034": {
+          "archetype": "thick pen, heavy pressure",
+          "pair_acc": 0.976,
+          "errors": 12
+        },
+        "SYN035": {
+          "archetype": "left-slant, disconnected strokes, uneven baseline",
+          "pair_acc": 0.046,
+          "errors": 477
+        }
+      },
+      "top_confused": [
+        {
+          "true": "01",
+          "pred": "11",
+          "count": 10
+        },
+        {
+          "true": "28",
+          "pred": "29",
+          "count": 10
+        },
+        {
+          "true": "41",
+          "pred": "11",
+          "count": 10
+        },
+        {
+          "true": "51",
+          "pred": "11",
+          "count": 10
+        },
+        {
+          "true": "61",
+          "pred": "11",
+          "count": 10
+        },
+        {
+          "true": "71",
+          "pred": "11",
+          "count": 10
+        },
+        {
+          "true": "25",
+          "pred": "29",
+          "count": 9
+        },
+        {
+          "true": "26",
+          "pred": "29",
+          "count": 9
+        },
+        {
+          "true": "31",
+          "pred": "11",
+          "count": 9
+        },
+        {
+          "true": "59",
+          "pred": "19",
+          "count": 9
+        }
+      ]
+    },
+    "A2_font_printed": {
+      "n": 2500,
+      "pair_acc": 0.848,
+      "main_acc": 0.8836,
+      "modifier_acc": 0.9508,
+      "errors": 380,
+      "mean_confidence": 0.9559783935546875,
+      "per_profile": {
+        "SYN031": {
+          "archetype": "neat / careful",
+          "pair_acc": 1.0,
+          "errors": 0
+        },
+        "SYN032": {
+          "archetype": "fast, right-slant, thin pen",
+          "pair_acc": 0.758,
+          "errors": 121
+        },
+        "SYN033": {
+          "archetype": "shaky, irregular curves",
+          "pair_acc": 0.992,
+          "errors": 4
+        },
+        "SYN034": {
+          "archetype": "thick pen, heavy pressure",
+          "pair_acc": 0.984,
+          "errors": 8
+        },
+        "SYN035": {
+          "archetype": "left-slant, disconnected strokes, uneven baseline",
+          "pair_acc": 0.506,
+          "errors": 247
+        }
+      },
+      "top_confused": [
+        {
+          "true": "05",
+          "pred": "00",
+          "count": 5
+        },
+        {
+          "true": "06",
+          "pred": "00",
+          "count": 5
+        },
+        {
+          "true": "41",
+          "pred": "51",
+          "count": 5
+        },
+        {
+          "true": "14",
+          "pred": "22",
+          "count": 5
+        },
+        {
+          "true": "16",
+          "pred": "26",
+          "count": 5
+        },
+        {
+          "true": "17",
+          "pred": "27",
+          "count": 5
+        },
+        {
+          "true": "19",
+          "pred": "29",
+          "count": 5
+        },
+        {
+          "true": "68",
+          "pred": "08",
+          "count": 5
+        },
+        {
+          "true": "73",
+          "pred": "23",
+          "count": 5
+        },
+        {
+          "true": "74",
+          "pred": "24",
+          "count": 5
+        }
+      ]
+    },
+    "B_synthetic_handwriting_trained": {
+      "n": 2500,
+      "pair_acc": 0.986,
+      "main_acc": 0.9924,
+      "modifier_acc": 0.992,
+      "errors": 35,
+      "mean_confidence": 0.9888244271278381,
+      "per_profile": {
+        "SYN031": {
+          "archetype": "neat / careful",
+          "pair_acc": 1.0,
+          "errors": 0
+        },
+        "SYN032": {
+          "archetype": "fast, right-slant, thin pen",
+          "pair_acc": 0.99,
+          "errors": 5
+        },
+        "SYN033": {
+          "archetype": "shaky, irregular curves",
+          "pair_acc": 1.0,
+          "errors": 0
+        },
+        "SYN034": {
+          "archetype": "thick pen, heavy pressure",
+          "pair_acc": 1.0,
+          "errors": 0
+        },
+        "SYN035": {
+          "archetype": "left-slant, disconnected strokes, uneven baseline",
+          "pair_acc": 0.94,
+          "errors": 30
+        }
+      },
+      "top_confused": [
+        {
+          "true": "53",
+          "pred": "55",
+          "count": 2
+        },
+        {
+          "true": "60",
+          "pred": "00",
+          "count": 2
+        },
+        {
+          "true": "61",
+          "pred": "01",
+          "count": 2
+        },
+        {
+          "true": "63",
+          "pred": "08",
+          "count": 2
+        },
+        {
+          "true": "76",
+          "pred": "26",
+          "count": 2
+        },
+        {
+          "true": "82",
+          "pred": "89",
+          "count": 2
+        },
+        {
+          "true": "19",
+          "pred": "12",
+          "count": 1
+        },
+        {
+          "true": "34",
+          "pred": "31",
+          "count": 1
+        },
+        {
+          "true": "65",
+          "pred": "66",
+          "count": 1
+        },
+        {
+          "true": "91",
+          "pred": "01",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "retrain_decision": "Existing 15,000-sample dataset already spans the full parameter ranges with material inter-profile diversity (see diversity); regenerating it would break comparability with V1 A1/A2/B. Decision: keep SYN001-030 and model B unchanged, add SYN031-035 as a completely unseen generalisation test instead of retraining.",
+  "runtime_seconds": 126.9
+}
