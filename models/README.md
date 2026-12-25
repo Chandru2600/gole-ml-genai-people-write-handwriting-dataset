@@ -2,6 +2,16 @@
 
 Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://www.esetu.in
 
+- `gole_two_head_fontonly.keras` — Model A2, font-printed baseline:
+  our own trained weights for the two-head CNN (`src/model.py`,
+  width 1.0) trained only on font-rendered glyphs (official
+  GoleStandard PUA font, unmodified; train split of the generated
+  font-glyph set, Adam 1e-3, batch 128, <=30 epochs, early stopping
+  on validation loss). Copied into this repo unchanged from the
+  assessment workspace models directory so every script that loads
+  it works from a clean clone; it is the fine-tuning starting point
+  for Models B, B2 and B3. SHA-256:
+  7e16030529183cbdf768aeba1ddc650c43496103d1da3cd542addff7b574e0b2.
 - `gole_handwriting_synth.keras` — Model B, fine-tuned from the
   font-printed model on our synthetic writer profiles SYN001-SYN021.
 - `gole_q3_a1_kaggle_printed.keras` — Model A1 V2 reproduction weights
