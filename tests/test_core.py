@@ -147,6 +147,78 @@ def test_reference_glyphs_present():
     assert not missing, f"missing reference glyphs: {missing[:5]}"
 
 
+def _load_result(name):
+    path = os.path.normpath(os.path.join(_HERE, "..", "results", name))
+    if not os.path.isfile(path):
+        SKIPPED.append(f"results/{name} not present")
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_q3_v2_confusion_consistency():
+    """V2 per-model errors must sum and match reported accuracy."""
+    d = _load_result("q3_v2_confusion_analysis.json")
+    if d is None:
+        return
+    assert d["genuine_writers"] == 0
+    for mk, v in d["models"].items():
+        e = v["error_split"]
+        assert e["main_only_wrong"] + e["modifier_only_wrong"] \
+            + e["both_wrong"] == v["errors"], mk
+        assert abs(v["pair_acc"] - (1 - v["errors"] / v["n"])) < 1e-9, mk
+    # A2 confusions are A2's, not A1's (V2 attribution correction)
+    a1 = {(t["true"], t["pred"]) for t in
+          d["v1_record_q3_metrics_json"]["model_A1_kaggle_printed_only"]
+          ["top_confused"]}
+    a2 = {(t["true"], t["pred"]) for t in
+          d["v1_record_q3_metrics_json"]["model_A2_font_printed"]
+          ["top_confused"]}
+    assert ("91", "01") in a2 and ("91", "01") not in a1
+    assert ("26", "29") in a1
+
+
+def test_q3_virtual_writers_and_leakage():
+    vw = _load_result("q3_virtual_writers.json")
+    leak = _load_result("q3_v2_leakage_checks.json")
+    if vw is None or leak is None:
+        return
+    assert vw["genuine_writers"] == 0
+    assert len(vw["profiles_SYN001_030"]) == 30
+    assert len(vw["unseen_profiles_SYN031_035"]) == 5
+    for mk, v in vw["unseen_evaluation"].items():
+        assert v["n"] == 2500 and 0 <= v["pair_acc"] <= 1, mk
+    assert leak["exact_duplicate_samples_sha256"][
+        "duplicate_hash_groups"] == 0
+    assert all(not v for v in
+               leak["profile_overlap_across_splits"].values())
+
+
+def test_q3_penstyles_consistency():
+    """Pen-styles virtual-writer metrics: splits, duplicates, accuracy."""
+    d = _load_result("q3_penstyles_metrics.json")
+    if d is None:
+        return
+    assert d["genuine_writers"] == 0
+    v = d["verification"]
+    assert v["manifest_rows"] == 15000 and v["missing_files"] == 0
+    assert v["splits"]["train"]["n"] == 10500
+    assert v["splits"]["validation"]["n"] == 2000
+    assert v["splits"]["test"]["n"] == 2500
+    assert all(not x for x in v["profile_overlap_across_splits"].values())
+    assert v["exact_duplicates_pixel_arrays_sha256"]["duplicate_hash_groups"] == 0
+    ev = d["pen_styles_test_evaluation_n2500_SIM26_30_unseen_by_A1_A2_B"]
+    for mk, m in ev.items():
+        e = m["error_split"]
+        assert e["main_only_wrong"] + e["modifier_only_wrong"] \
+            + e["both_wrong"] == m["errors"], mk
+        assert abs(m["pair_acc"] - (1 - m["errors"] / m["n"])) < 1e-9, mk
+        assert set(m["profile_wise_pair_acc"]) == {
+            "SIM26", "SIM27", "SIM28", "SIM29", "SIM30"}, mk
+    assert ev["B2_penstyles_trained"]["pair_acc"] > \
+        ev["B_synth_trained"]["pair_acc"] > ev["A2_font_printed"]["pair_acc"]
+
+
 def _all_tests():
     return [(name, obj) for name, obj in sorted(globals().items())
             if name.startswith("test_") and callable(obj)]
