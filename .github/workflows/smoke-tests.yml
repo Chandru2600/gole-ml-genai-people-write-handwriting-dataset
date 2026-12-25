@@ -12,5 +12,12 @@ jobs:
         run: pip install numpy pillow opencv-python-headless pytest
       - name: Syntax check (compileall, whole repo)
         run: python -m compileall -q .
-      - name: Collect tests (full suite needs tensorflow; see README)
-        run: python -m pytest tests -q --collect-only
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate the 100 reference glyphs
+        run: |
+          npm install --ignore-scripts --no-save @gole-number-system/gole-core@1.0.0 @esetu-solutions/gole-number-system-fonts@1.0.2
+          python scripts/make_reference_glyphs.py
+      - name: Execute the full test suite
+        run: python -m pytest tests -q

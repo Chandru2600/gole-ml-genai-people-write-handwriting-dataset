@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@gole-number-system/gole-core": "^1.0.0"
+  }
+}

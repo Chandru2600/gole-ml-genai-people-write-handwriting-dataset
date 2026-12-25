@@ -1,5 +1,11 @@
 # Gole ML — People Write: Handwriting Dataset (Q3)
 
+## Dataset Preview
+
+[Reference glyphs, collection screens, style settings and confusion analysis](sample_dataset/README.md)
+
+## Overview
+
 Can a recogniser trained on printed Gole glyphs read handwritten Gole,
 and how much does handwriting-style training data help? This repo
 builds the dataset side of that question — a synthetic handwriting-style
