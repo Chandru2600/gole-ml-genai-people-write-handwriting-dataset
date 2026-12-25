@@ -10,7 +10,7 @@ jobs:
           python-version: '3.12'
       - name: Install lightweight test dependencies
         run: pip install numpy pillow opencv-python-headless pytest
-      - name: Syntax check
-        run: python -m compileall -q src scripts tests
+      - name: Syntax check (compileall, whole repo)
+        run: python -m compileall -q .
       - name: Collect tests (full suite needs tensorflow; see README)
         run: python -m pytest tests -q --collect-only
