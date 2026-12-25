@@ -1,0 +1,274 @@
+{
+  "training_sizes": {
+    "A1_unique_kaggle_train_glyphs": 323,
+    "A1_augmented_copies_total": 8075,
+    "A1_augmentation": "original + 24 copies: roll shift +-2px, brightness x0.8-1.15, gaussian noise sigma 0.03 (train_main.augment_copies, seed 7); no slant/elastic/stroke-width/ink-gap transforms",
+    "A2_font_train_glyphs": 33600,
+    "A2_font_total_glyphs": 42000,
+    "A2_per_pair_train": 336,
+    "B_synthetic_train_samples": 10500,
+    "model_params": {
+      "A1_kaggle_printed_only": 6116,
+      "A2_font_printed": 19700,
+      "B_synthetic_handwriting_trained": 19700
+    },
+    "note_width": "A1 uses width=0.5 trunk, A2/B width=1.0 (train_q3.py); capacity is a confound."
+  },
+  "kaggle_train_class_coverage": {
+    "per_pair_min": 0,
+    "per_pair_median": 3.0,
+    "per_pair_max": 11,
+    "pairs_with_zero_train": [
+      "44",
+      "87"
+    ],
+    "pairs_with_le_2_train": 45,
+    "main_digit_counts": [
+      62,
+      35,
+      27,
+      24,
+      32,
+      26,
+      31,
+      37,
+      27,
+      22
+    ],
+    "modifier_digit_counts": [
+      36,
+      35,
+      30,
+      38,
+      30,
+      31,
+      32,
+      30,
+      27,
+      34
+    ],
+    "unique_source_rows_train": 56,
+    "corr_train_count_vs_A1v2_per_class_acc": 0.14334647356893274,
+    "corr_train_count_vs_A1v1_per_class_acc": 0.13259988374703277,
+    "mean_A1v1_acc_by_train_count": {
+      "0-0": {
+        "classes": 2,
+        "mean_acc": 0.36
+      },
+      "1-2": {
+        "classes": 43,
+        "mean_acc": 0.45953488372093027
+      },
+      "3-3": {
+        "classes": 17,
+        "mean_acc": 0.5011764705882352
+      },
+      "4-11": {
+        "classes": 38,
+        "mean_acc": 0.5126315789473684
+      }
+    }
+  },
+  "ink_and_geometry_stats": {
+    "synthetic_test": {
+      "n": 2500,
+      "pixel_mean": 0.09188946336507797,
+      "ink_fraction_gt_0.5_mean": 0.09569140625,
+      "ink_fraction_per_image_std": 0.047473304233728704,
+      "corner_pixel_mean": 0.0,
+      "per_image_max_mean": 0.7562540769577026,
+      "ink_bbox_width_mean_sampled": 14.868,
+      "ink_bbox_height_mean_sampled": 25.4664
+    },
+    "synthetic_train": {
+      "n": 10500,
+      "pixel_mean": 0.12095838785171509,
+      "ink_fraction_gt_0.5_mean": 0.12316861979166667,
+      "ink_fraction_per_image_std": 0.052779342988466586,
+      "corner_pixel_mean": 0.00011671336687868461,
+      "per_image_max_mean": 0.8602334260940552,
+      "ink_bbox_width_mean_sampled": 17.202857142857145,
+      "ink_bbox_height_mean_sampled": 25.716666666666665
+    },
+    "kaggle_train": {
+      "n": 323,
+      "pixel_mean": 0.2670695185661316,
+      "ink_fraction_gt_0.5_mean": 0.18068522639318885,
+      "ink_fraction_per_image_std": 0.032371992575698234,
+      "corner_pixel_mean": 0.0,
+      "per_image_max_mean": 0.990821361541748,
+      "ink_bbox_width_mean_sampled": 16.46439628482972,
+      "ink_bbox_height_mean_sampled": 26.41486068111455
+    },
+    "kaggle_test": {
+      "n": 256,
+      "pixel_mean": 0.2764626145362854,
+      "ink_fraction_gt_0.5_mean": 0.1800537109375,
+      "ink_fraction_per_image_std": 0.030604612220410214,
+      "corner_pixel_mean": 0.0,
+      "per_image_max_mean": 0.9971814155578613,
+      "ink_bbox_width_mean_sampled": 16.37109375,
+      "ink_bbox_height_mean_sampled": 26.5
+    },
+    "font_train": {
+      "n": 33600,
+      "pixel_mean": 0.23536010086536407,
+      "ink_fraction_gt_0.5_mean": 0.11394560314360119,
+      "ink_fraction_per_image_std": 0.03950733155412231,
+      "corner_pixel_mean": 0.047051530331373215,
+      "per_image_max_mean": 0.881402850151062,
+      "ink_bbox_width_mean_sampled": 14.936190476190475,
+      "ink_bbox_height_mean_sampled": 24.05095238095238
+    },
+    "font_test": {
+      "n": 4200,
+      "pixel_mean": 0.23764529824256897,
+      "ink_fraction_gt_0.5_mean": 0.11409342447916666,
+      "ink_fraction_per_image_std": 0.039165844010058924,
+      "corner_pixel_mean": 0.04878198355436325,
+      "per_image_max_mean": 0.8829449415206909,
+      "ink_bbox_width_mean_sampled": 15.021428571428572,
+      "ink_bbox_height_mean_sampled": 24.18857142857143
+    }
+  },
+  "preprocessing": {
+    "shared": "All three datasets pass through common.normalise_glyph: ink-bbox crop (dark<160), 12% pad, square pad, resize 32x32 LANCZOS, invert so ink=1. No inversion/scale mismatch between Kaggle and synthetic inputs.",
+    "kaggle_extraction": "Column-projection segmentation of as_captured sequence crops only (median-60 threshold, runs>=8px, shared row y-extent +-4px, +-3px x pad), then normalise_glyph (gen_glyphs.kaggle_glyphs).",
+    "synthetic_generation": "Font glyphs on 224px canvas, profile affine/elastic/morphology/ink-gap/noise transforms, then normalise_glyph (gen_handwriting.py).",
+    "font_generation": "Font glyphs with scale/rotate/blur/gradient/noise variation, then normalise_glyph (gen_glyphs.py)."
+  },
+  "cross_domain_pair_acc": {
+    "A1_kaggle_printed_only": {
+      "synthetic_test_SYN026-030": {
+        "n": 2500,
+        "pair_acc": 0.4968,
+        "main_acc": 0.6188,
+        "modifier_acc": 0.7084
+      },
+      "synthetic_validation_SYN022-025": {
+        "n": 2000,
+        "pair_acc": 0.666,
+        "main_acc": 0.7225,
+        "modifier_acc": 0.9145
+      },
+      "synthetic_train_SYN001-021": {
+        "n": 10500,
+        "pair_acc": 0.5922857142857143,
+        "main_acc": 0.7108571428571429,
+        "modifier_acc": 0.7725714285714286
+      },
+      "font_test": {
+        "n": 4200,
+        "pair_acc": 0.700952380952381,
+        "main_acc": 0.7719047619047619,
+        "modifier_acc": 0.8026190476190476
+      },
+      "kaggle_train": {
+        "n": 323,
+        "pair_acc": 1.0,
+        "main_acc": 1.0,
+        "modifier_acc": 1.0
+      },
+      "kaggle_validation": {
+        "n": 244,
+        "pair_acc": 0.9877049180327869,
+        "main_acc": 0.9918032786885246,
+        "modifier_acc": 0.9918032786885246
+      },
+      "kaggle_test": {
+        "n": 256,
+        "pair_acc": 0.9921875,
+        "main_acc": 0.9921875,
+        "modifier_acc": 0.99609375
+      }
+    },
+    "A2_font_printed": {
+      "synthetic_test_SYN026-030": {
+        "n": 2500,
+        "pair_acc": 0.88,
+        "main_acc": 0.9296,
+        "modifier_acc": 0.9408
+      },
+      "synthetic_validation_SYN022-025": {
+        "n": 2000,
+        "pair_acc": 0.866,
+        "main_acc": 0.888,
+        "modifier_acc": 0.972
+      },
+      "synthetic_train_SYN001-021": {
+        "n": 10500,
+        "pair_acc": 0.8741904761904762,
+        "main_acc": 0.9200952380952381,
+        "modifier_acc": 0.9414285714285714
+      },
+      "font_test": {
+        "n": 4200,
+        "pair_acc": 1.0,
+        "main_acc": 1.0,
+        "modifier_acc": 1.0
+      },
+      "kaggle_train": {
+        "n": 323,
+        "pair_acc": 0.9845201238390093,
+        "main_acc": 0.9876160990712074,
+        "modifier_acc": 0.9969040247678018
+      },
+      "kaggle_validation": {
+        "n": 244,
+        "pair_acc": 0.9836065573770492,
+        "main_acc": 0.9836065573770492,
+        "modifier_acc": 0.9959016393442623
+      },
+      "kaggle_test": {
+        "n": 256,
+        "pair_acc": 0.9921875,
+        "main_acc": 1.0,
+        "modifier_acc": 0.9921875
+      }
+    },
+    "B_synthetic_handwriting_trained": {
+      "synthetic_test_SYN026-030": {
+        "n": 2500,
+        "pair_acc": 0.9892,
+        "main_acc": 0.994,
+        "modifier_acc": 0.9952
+      },
+      "synthetic_validation_SYN022-025": {
+        "n": 2000,
+        "pair_acc": 0.995,
+        "main_acc": 0.996,
+        "modifier_acc": 0.999
+      },
+      "synthetic_train_SYN001-021": {
+        "n": 10500,
+        "pair_acc": 0.9978095238095238,
+        "main_acc": 0.9991428571428571,
+        "modifier_acc": 0.9986666666666667
+      },
+      "font_test": {
+        "n": 4200,
+        "pair_acc": 0.964047619047619,
+        "main_acc": 0.9816666666666667,
+        "modifier_acc": 0.9788095238095238
+      },
+      "kaggle_train": {
+        "n": 323,
+        "pair_acc": 0.9752321981424149,
+        "main_acc": 0.9938080495356038,
+        "modifier_acc": 0.9814241486068112
+      },
+      "kaggle_validation": {
+        "n": 244,
+        "pair_acc": 0.9713114754098361,
+        "main_acc": 0.9877049180327869,
+        "modifier_acc": 0.9795081967213115
+      },
+      "kaggle_test": {
+        "n": 256,
+        "pair_acc": 0.98046875,
+        "main_acc": 0.98828125,
+        "modifier_acc": 0.9921875
+      }
+    }
+  }
+}
