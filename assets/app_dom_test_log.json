@@ -1,0 +1,17 @@
+{
+  "note": "jsdom DOM interaction test, internal test input TEST-INTERNAL, canvas rasteriser stubbed (jsdom limitation). NOT a volunteer, NOT a screenshot.",
+  "consent_visible": true,
+  "start_enabled": true,
+  "draw_visible": true,
+  "writer_tag": "TEST-INTERNAL",
+  "reference_pair_1": "61",
+  "progress_1": "1 / 40",
+  "canvas_ctx_calls": 5568,
+  "progress_2": "2 / 40",
+  "reference_pair_2": "63",
+  "progress_after_clear_reject": "2 / 40",
+  "draw_status": "The drawing box is empty. Please draw the glyph first.",
+  "finish_visible": true,
+  "finish_summary": "You completed 2 of 40 glyphs. Partial sets are still useful — thank you!",
+  "export_preview": "{\n  \"schema_version\": 1,\n  \"writer_id\": \"TEST-INTERNAL\",\n  \"consent_timestamp\": \"2026-12-25T08:46:15.731Z\",\n  \"consent_version\": \"1.0\",\n  \"planned_samples\": 40,\n  \"completed_samples\": 2,\n  \"samples\": [\n    {\n      \"pair\": \"61\",\n      \"main\": 6,\n      \"modifier\": 1,\n      \"png_base64\": \"<base64 PNG, 12 chars>\",\n      \"strokes\": \"<2 stroke(s), 74 points>\"\n    },\n    {\n      \"pair\": \"63\",\n      \"main\": 6,\n      \"modifier\": 3,\n      \"png_base64\": \"<base64 PNG, 12 chars>\",\n      \"strokes\": \"<1 stroke(s), 37 points>\"\n    }\n  ]\n}"
+}
