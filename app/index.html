@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gole Handwriting Collection</title>
+<meta name="description" content="Anonymous, consent-based collection of handwritten Gole glyphs for research.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">eSetu Gole ML assessment · Q3</p>
+    <h1>Write Gole glyphs by hand</h1>
+    <p class="lede">Help build a handwriting dataset for the Gole number system.
+      You will copy 40 glyphs, one at a time. It is anonymous: no name, email,
+      phone number, or signature is collected — only your drawings and a random
+      writer ID.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Screen 1: purpose + informed consent -->
+  <section id="screen-consent" class="card" aria-labelledby="consent-heading">
+    <h2 id="consent-heading">Before you start — purpose &amp; consent</h2>
+
+    <h3>Purpose</h3>
+    <p>We are studying whether a model trained on printed Gole glyphs also
+      recognises <em>handwritten</em> Gole glyphs, and how much handwritten
+      training data helps. For that we need genuine handwriting samples from
+      volunteers. Each glyph encodes one decimal pair (two digits); you will be
+      shown a reference glyph and asked to copy it in the drawing box.</p>
+
+    <h3>What is collected</h3>
+    <ul>
+      <li>Your 40 drawings, as images (PNG) and as stroke coordinates.</li>
+      <li>The decimal pair each drawing was meant to copy.</li>
+      <li>A random anonymous writer ID (for example <code>W-7F3K9Q</code>) and the
+        time you gave consent.</li>
+    </ul>
+    <p><strong>Not collected:</strong> your name, email, phone number, signature,
+      location, or any device information. This page works fully offline and
+      sends nothing anywhere — at the end you download one JSON file and hand it
+      to the coordinator yourself.</p>
+
+    <h3>Voluntary participation &amp; withdrawal</h3>
+    <p>Taking part is voluntary. You may stop at any time by closing this page;
+      nothing is saved or sent unless you download the file and give it to the
+      coordinator. After handing over the file, you can withdraw by contacting
+      the coordinator through the channel they gave you and quoting only your
+      anonymous writer ID; your samples will be deleted from the working dataset.
+      Once a de-identified dataset version has been publicly released, copies
+      already downloaded by others cannot be recalled, but your samples will be
+      removed from later versions.</p>
+
+    <h3>How the data will be used and shared</h3>
+    <p>Samples are used for handwriting-recognition research and evaluation
+      (writer-independent train/test splits: your samples stay in one split
+      only). The released dataset is intended to be published under a
+      <strong>Creative Commons Attribution 4.0 (CC BY 4.0)</strong> licence, so
+      others may reuse the drawings with attribution. Because the data is
+      anonymous, you will not be named or identifiable in the release.</p>
+
+    <h3>Privacy (DPDP Act)</h3>
+    <p>This collection follows the principles of India's Digital Personal Data
+      Protection (DPDP) Act, 2023: consent first, collect the minimum necessary,
+      use it only for the stated purpose, and honour withdrawal. Since no
+      personal identifiers are collected, the drawings are not linked to your
+      identity. Keep your writer ID private if you may want to withdraw later —
+      it is the only key to your samples.</p>
+
+    <h3>Who may take part</h3>
+    <p>Adults (18+) may consent for themselves. If you are under 18, a parent or
+      guardian must agree on your behalf before you continue.</p>
+
+    <div class="writer-id-box">
+      <label for="writer-id-input">
+        Anonymous writer ID <span class="muted">(leave blank to generate one;
+        enter an existing ID only if the coordinator gave you one)</span>
+      </label>
+      <input id="writer-id-input" type="text" autocomplete="off"
+             spellcheck="false" maxlength="32" placeholder="e.g. W-7F3K9Q">
+      <p class="muted small">Your 40 assigned pairs are generated from this ID, so
+        the same ID always gets the same balanced set.</p>
+    </div>
+
+    <label class="consent-check" for="consent-checkbox">
+      <input id="consent-checkbox" type="checkbox">
+      <span>I have read and understood the above. I voluntarily consent to my
+        anonymous Gole handwriting samples being collected, used for this
+        research, and released under CC BY 4.0 as described. I am 18 or older,
+        or a parent/guardian has agreed on my behalf.</span>
+    </label>
+
+    <div class="button-row">
+      <button id="start-btn" class="btn btn-primary btn-large" type="button" disabled>
+        I consent — start writing
+      </button>
+    </div>
+    <p id="consent-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Screen 2: drawing -->
+  <section id="screen-draw" class="card" aria-labelledby="draw-heading" hidden>
+    <div class="draw-head">
+      <h2 id="draw-heading">Copy this glyph</h2>
+      <p class="writer-tag">Writer <code id="writer-tag-id"></code></p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track" role="progressbar" id="progress-bar"
+           aria-label="Collection progress" aria-valuemin="0"
+           aria-valuemax="40" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-text" class="progress-text">1 / 40</p>
+    </div>
+
+    <div class="draw-grid">
+      <div class="reference-box">
+        <p class="reference-label">Reference glyph for decimal pair</p>
+        <p id="reference-pair" class="reference-pair">--</p>
+        <img id="reference-img" class="reference-img"
+             alt="Reference Gole glyph to copy">
+        <p id="reference-fallback" class="reference-fallback" hidden>
+          Reference image not added yet for this pair. Please copy the glyph
+          from the printed reference sheet provided by the coordinator
+          (main digit <span id="fallback-main"></span>,
+          modifier digit <span id="fallback-modifier"></span>).
+          Do not guess the glyph shape.
+        </p>
+        <p id="reference-digits" class="muted small"></p>
+      </div>
+
+      <div class="canvas-box">
+        <p class="reference-label">Draw it here (finger, stylus, or mouse)</p>
+        <canvas id="draw-canvas" width="640" height="640"
+                aria-label="Drawing area. Draw the reference glyph with finger, stylus, or mouse."></canvas>
+        <p id="draw-status" class="status" role="status" aria-live="polite"></p>
+        <div class="button-row">
+          <button id="undo-btn" class="btn" type="button">Undo stroke</button>
+          <button id="clear-btn" class="btn" type="button">Clear</button>
+          <button id="next-btn" class="btn btn-primary btn-large" type="button">
+            Save &amp; next
+          </button>
+        </div>
+        <div class="button-row">
+          <button id="finish-early-btn" class="btn btn-quiet" type="button">
+            Finish early &amp; export what I have
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: finish / export -->
+  <section id="screen-finish" class="card" aria-labelledby="finish-heading" hidden>
+    <h2 id="finish-heading">Thank you — export your samples</h2>
+    <p id="finish-summary"></p>
+    <p>Download the JSON file below and hand it to the coordinator through the
+      channel they gave you. The file contains only your anonymous writer ID,
+      your consent timestamp, and your drawings (image + stroke coordinates
+      per sample). Nothing has been uploaded anywhere.</p>
+    <p class="muted">Keep a note of your writer ID,
+      <code id="finish-writer-id"></code>, if you may later want to withdraw:
+      quote only that ID to the coordinator.</p>
+
+    <div class="button-row">
+      <button id="export-btn" class="btn btn-primary btn-large" type="button">
+        Download dataset JSON
+      </button>
+      <button id="restart-btn" class="btn" type="button">
+        Start again (new writer)
+      </button>
+    </div>
+    <p id="finish-status" class="status" role="status" aria-live="polite"></p>
+
+    <details class="raw">
+      <summary>Preview export structure (without image data)</summary>
+      <pre id="export-preview"></pre>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://www.esetu.in</p>
+    <p class="muted">AI-assistance disclosure: this collection interface was built
+      with AI assistance as part of the eSetu Gole ML assessment. It collects no
+      personal identifiers and sends no data anywhere; export is a local download
+      under the volunteer's control.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
