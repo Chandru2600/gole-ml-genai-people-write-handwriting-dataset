@@ -6,7 +6,7 @@ with per-model confusion analysis, investigates the Kaggle-only (A1) gap
 with cross-domain evaluation and dataset statistics, runs leakage /
 integrity checks, and writes figures + JSON + markdown.
 
-Inputs (assessment workspace, not redistributed in the repo):
+Inputs (repo-relative; datasets under data/ are not redistributed):
   data/handwriting_synth.npz/.csv, data/handwriting_style_configs.json,
   data/kaggle_glyphs.npz, data/font_glyphs.npz,
   models/gole_q3_a1_kaggle_printed.keras (A1; V1 did not save A1, so V2
@@ -16,15 +16,20 @@ Inputs (assessment workspace, not redistributed in the repo):
     results/q3_metrics.json remain the V1 record),
   models/gole_two_head_fontonly.keras (A2),
   models/gole_handwriting_synth.keras (B),
-  repo app/reference/00.png..99.png (printed reference glyphs).
+  app/reference/00.png..99.png (printed reference glyphs).
 
 Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in
 AI assistance disclosure: prepared with AI assistance; all numbers measured.
 """
 import argparse, csv, hashlib, itertools, json, os, sys
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from common import normalise_glyph  # noqa: E402
 
 NAVY, TEAL, MID, LIGHT, RED = "#12355b", "#0f766e", "#3d7ea6", "#bcd6e8", "#b42318"
 MODEL_KEYS = ["A1_kaggle_printed_only", "A2_font_printed",
@@ -100,33 +105,69 @@ def ink_stats(X):
             "ink_bbox_height_mean_sampled": float(np.mean(hs))}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=os.path.expanduser(
-        "~/workspace/esetu-assessment"))
-    args = ap.parse_args()
-    R = args.root
-    repo = os.path.join(R, "repos/gole-ml-genai-people-write-handwriting-dataset")
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", type=Path, default=ROOT,
+                    help="repository root (default: this repo)")
+    ap.add_argument("--data-dir", type=Path, default=None,
+                    help="data directory (default: <root>/data)")
+    ap.add_argument("--models-dir", type=Path, default=None,
+                    help="model directory (default: <root>/models)")
+    ap.add_argument("--results-dir", type=Path, default=None,
+                    help="results directory (default: <root>/results)")
+    args = ap.parse_args(argv)
+    repo = args.root
+    data_dir = args.data_dir or repo / "data"
+    models_dir = args.models_dir or repo / "models"
+    results_dir = args.results_dir or repo / "results"
+    required = [data_dir / "handwriting_synth.npz",
+                data_dir / "handwriting_synth.csv",
+                data_dir / "handwriting_style_configs.json",
+                data_dir / "kaggle_glyphs.npz",
+                data_dir / "font_glyphs.npz",
+                results_dir / "q3_metrics.json",
+                models_dir / "gole_q3_a1_kaggle_printed.keras",
+                models_dir / "gole_two_head_fontonly.keras",
+                models_dir / "gole_handwriting_synth.keras"]
+    required += [repo / "app" / "reference" / f"{q:02d}.png"
+                 for q in range(100)]
+    missing = [q for q in required if not q.is_file()]
+    if missing:
+        print("Missing required input(s):", file=sys.stderr)
+        for q in missing[:20]:
+            print(f"  {q}", file=sys.stderr)
+        if len(missing) > 20:
+            print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
+        print("Setup: run scripts/gen_handwriting.py for the synthetic "
+              "dataset (needs the official font, see README) and "
+              "scripts/make_reference_glyphs.py for app/reference/. "
+              "data/kaggle_glyphs.npz and data/font_glyphs.npz are the "
+              "extracted Kaggle/font glyph sets (not redistributed; "
+              "Kaggle data via scripts/download_dataset.py under your "
+              "own account) - place them under data/ or pass --data-dir. "
+              "The three .keras models are included in models/ (see "
+              "models/README.md); results/q3_metrics.json is included.",
+              file=sys.stderr)
+        return 2
+    results_dir.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
-    sys.path.insert(0, os.path.join(R, "shared"))
-    from common import normalise_glyph
     import tensorflow as tf
 
-    hw = np.load(os.path.join(R, "data/handwriting_synth.npz"))
+    hw = np.load(data_dir / "handwriting_synth.npz")
     X, y, prof = hw["X"], hw["y"], hw["profile"]
     split = np.where(prof <= 20, "train",
                      np.where(prof <= 24, "validation", "test"))
-    kag = np.load(os.path.join(R, "data/kaggle_glyphs.npz"))
-    font = np.load(os.path.join(R, "data/font_glyphs.npz"))
-    v1 = json.load(open(os.path.join(R, "results/q3_metrics.json")))
+    kag = np.load(data_dir / "kaggle_glyphs.npz")
+    font = np.load(data_dir / "font_glyphs.npz")
+    v1 = json.load(open(results_dir / "q3_metrics.json"))
 
     models = {
         "A1_kaggle_printed_only": tf.keras.models.load_model(
-            os.path.join(R, "models/gole_q3_a1_kaggle_printed.keras")),
+            models_dir / "gole_q3_a1_kaggle_printed.keras"),
         "A2_font_printed": tf.keras.models.load_model(
-            os.path.join(R, "models/gole_two_head_fontonly.keras")),
+            models_dir / "gole_two_head_fontonly.keras"),
         "B_synthetic_handwriting_trained": tf.keras.models.load_model(
-            os.path.join(R, "models/gole_handwriting_synth.keras")),
+            models_dir / "gole_handwriting_synth.keras"),
     }
     params = {k: int(m.count_params()) for k, m in models.items()}
 
@@ -282,8 +323,8 @@ def main():
         sim = Bm[s:s + 250] @ A.T
         best.append(sim.max(axis=1)); bestlab.append(ya[sim.argmax(axis=1)])
     best, bestlab = np.concatenate(best), np.concatenate(bestlab)
-    cfg = json.load(open(os.path.join(
-        R, "data/handwriting_style_configs.json")))["profiles"]
+    cfg = json.load(open(
+        data_dir / "handwriting_style_configs.json"))["profiles"]
     numkeys = [k for k in cfg[0] if isinstance(cfg[0][k], (int, float))
                and k != "profile_index"]
     V = np.array([[float(c[k]) for k in numkeys] for c in cfg])
@@ -296,8 +337,8 @@ def main():
                  cfg[j]["profile_id"]) for i in ra for j in rb)
         cfg_dist[name] = {"min_standardised_param_distance": d[0],
                           "closest_pair": [d[1], d[2]]}
-    rows = list(csv.DictReader(open(os.path.join(
-        R, "data/handwriting_synth.csv"))))
+    rows = list(csv.DictReader(open(
+        data_dir / "handwriting_synth.csv")))
     csv_mismatch = sum(1 for i, r in enumerate(rows)
                        if int(r["pair"]) != y[i]
                        or r["profile"] != f"SYN{prof[i] + 1:03d}"
@@ -306,8 +347,8 @@ def main():
                        or int(r["modifier"]) != y[i] % 10)
     # template-match label sanity vs printed reference glyphs
     from PIL import Image
-    refs = np.stack([normalise_glyph(np.asarray(Image.open(os.path.join(
-        repo, "app/reference", f"{p:02d}.png")).convert("L")))
+    refs = np.stack([normalise_glyph(np.asarray(Image.open(
+        repo / "app" / "reference" / f"{p:02d}.png").convert("L")))
         for p in range(100)]).reshape(100, -1).astype(np.float32)
     refs /= np.linalg.norm(refs, axis=1, keepdims=True) + 1e-9
 
@@ -390,27 +431,27 @@ def main():
     for name, obj in [("q3_v2_confusion_analysis.json", out_conf),
                       ("q3_v2_kaggle_gap.json", gap),
                       ("q3_v2_leakage_checks.json", leak)]:
-        for d in (os.path.join(R, "results"), os.path.join(repo, "results")):
-            os.makedirs(d, exist_ok=True)
-            json.dump(obj, open(os.path.join(d, name), "w"), indent=2)
-    np.savez(os.path.join(R, "results/q3_v2_test_predictions.npz"),
+        json.dump(obj, open(results_dir / name, "w"), indent=2)
+    np.savez(results_dir / "q3_v2_test_predictions.npz",
              y=yte, profile=pte,
              **{f"{k}_pred": preds[k][0] for k in MODEL_KEYS},
              **{f"{k}_conf": preds[k][1] for k in MODEL_KEYS})
-    make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs)
-    write_markdown(R, repo, out_conf, gap, leak)
+    make_figures(repo, results_dir, X, y, prof, split, confusion, cross,
+                 preds, refs)
+    write_markdown(repo, results_dir, out_conf, gap, leak)
     print(json.dumps({k: confusion[k]["pair_acc"] for k in MODEL_KEYS}, indent=2))
+    return 0
 
 
-def savefig(fig, R, repo, name):
-    for d in (os.path.join(R, "results"), os.path.join(repo, "results")):
-        fig.savefig(os.path.join(d, name), dpi=170, bbox_inches="tight",
-                    facecolor="white")
+def savefig(fig, results_dir, name):
+    fig.savefig(results_dir / name, dpi=170, bbox_inches="tight",
+                facecolor="white")
     import matplotlib.pyplot as plt
     plt.close(fig)
 
 
-def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
+def make_figures(repo, results_dir, X, y, prof, split, confusion, cross,
+                 preds, refs):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -425,8 +466,8 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
     pairs = [1, 61, 91, 26, 44, 36]
     fig, axes = plt.subplots(len(pairs), 6, figsize=(11, 11))
     for r, pair in enumerate(pairs):
-        ref = np.asarray(Image.open(os.path.join(
-            repo, "app/reference", f"{pair:02d}.png")).convert("L"))
+        ref = np.asarray(Image.open(
+            repo / "app" / "reference" / f"{pair:02d}.png").convert("L"))
         axes[r, 0].imshow(ref, cmap="gray", vmin=0, vmax=255)
         axes[r, 0].set_ylabel(f"pair {pair:02d}", fontsize=13)
         if r == 0:
@@ -442,7 +483,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
                  "(SYN026-SYN030 are synthetic profiles, NOT human writers)",
                  color=NAVY, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.95])
-    savefig(fig, R, repo, "q3_v2_glyph_examples.png")
+    savefig(fig, results_dir, "q3_v2_glyph_examples.png")
 
     # 2 profile-wise accuracy
     profs = [f"SYN{p + 1:03d}" for p in range(21, 30)]
@@ -466,7 +507,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
     ax.set_title("Profile-wise accuracy — synthetic profiles (not human writers)",
                  color=NAVY, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
-    savefig(fig, R, repo, "q3_v2_profile_accuracy.png")
+    savefig(fig, results_dir, "q3_v2_profile_accuracy.png")
 
     # 3 per-class heatmaps
     fig, axes = plt.subplots(1, 3, figsize=(15, 5.2), sharey=True)
@@ -489,7 +530,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
                  shrink=0.9)
     fig.suptitle("Per-class accuracy on held-out synthetic profiles SYN026-SYN030",
                  color=NAVY, fontweight="bold")
-    savefig(fig, R, repo, "q3_v2_per_class.png")
+    savefig(fig, results_dir, "q3_v2_per_class.png")
 
     # 4 confidence + calibration
     fig, axes = plt.subplots(2, 3, figsize=(15, 8), sharex=True)
@@ -520,7 +561,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
                  "wrong, and calibration\nheld-out synthetic profiles, n=2,500",
                  color=NAVY, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.93])
-    savefig(fig, R, repo, "q3_v2_confidence.png")
+    savefig(fig, results_dir, "q3_v2_confidence.png")
 
     # 5 success examples (Model B correct, spread of confidence)
     pred_b, conf_b = preds["B_synthetic_handwriting_trained"]
@@ -539,7 +580,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
                  "profiles\n(lowest-to-highest confidence among correct)",
                  color=NAVY, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.92])
-    savefig(fig, R, repo, "q3_v2_success_examples.png")
+    savefig(fig, results_dir, "q3_v2_success_examples.png")
 
     # 6 failure examples per model
     fig, axes = plt.subplots(3, 6, figsize=(15, 8.5))
@@ -566,7 +607,7 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
                  "samples (high-confidence failures first)",
                  color=NAVY, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.94])
-    savefig(fig, R, repo, "q3_v2_failure_examples.png")
+    savefig(fig, results_dir, "q3_v2_failure_examples.png")
 
     # 7 cross-domain (Kaggle gap) heatmap
     doms = ["synthetic_test_SYN026-030", "synthetic_validation_SYN022-025",
@@ -587,10 +628,10 @@ def make_figures(R, repo, X, y, prof, split, confusion, cross, preds, refs):
     fig.colorbar(im, ax=ax, label="pair accuracy %")
     ax.set_title("Cross-domain pair accuracy — why Kaggle-only training "
                  "transfers poorly", color=NAVY, fontweight="bold")
-    savefig(fig, R, repo, "q3_v2_kaggle_gap.png")
+    savefig(fig, results_dir, "q3_v2_kaggle_gap.png")
 
 
-def write_markdown(R, repo, conf, gap, leak):
+def write_markdown(repo, results_dir, conf, gap, leak):
     m = conf["models"]
     L = []
     L.append("# Q3 V2 corrected comparison and analysis\n")
@@ -741,13 +782,12 @@ Hypotheses (consistent with, not proven by, the above):
              " q3_v2_kaggle_gap.png. JSON: q3_v2_confusion_analysis.json,"
              " q3_v2_kaggle_gap.json, q3_v2_leakage_checks.json.\n")
     L.append("AI assistance disclosure: drafted with AI assistance from "
-             "measured outputs of shared/q3_v2_analysis.py.")
+             "measured outputs of scripts/q3_v2_analysis.py.")
     text = "\n".join(L) + "\n"
-    for d in (os.path.join(R, "results"), os.path.join(repo, "results"),
-              os.path.join(repo, "docs")):
+    for d in (results_dir, repo / "docs"):
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "q3_v2_analysis.md"), "w").write(text)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

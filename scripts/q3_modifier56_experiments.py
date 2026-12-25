@@ -28,24 +28,23 @@ validation loss patience 5, restore best -- unless stated):
          train profiles (both synthetic; validation still pen-styles
          SIM22-SIM25 only).
 
-Candidate weights are written to /tmp/q3mod56/ with a standard
+Candidate weights are written to results/q3mod56/ with a standard
 cross-entropy compile (custom training losses are not needed to load
 them); predictions are identical to the training-loss models.
-Results JSON: /tmp/q3mod56/attempts.json (integrated by hand into
+Results JSON: results/q3mod56/attempts.json (integrated by hand into
 results/q3_penstyles_metrics.json after the adoption decision).
 
 Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in
 AI assistance disclosure: prepared with AI assistance; all numbers measured.
 """
-import collections, json, os, sys, time
+import argparse, collections, json, os, sys, time
+from pathlib import Path
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, ".."))
-sys.path.insert(0, HERE)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-OUT = "/tmp/q3mod56"
-os.makedirs(OUT, exist_ok=True)
+OUT = ROOT / "results" / "q3mod56"
 SEED = 20261225
 
 
@@ -87,12 +86,41 @@ def metrics_from_probs(mp, up, y, prof):
     }
 
 
-def main():
+def main(argv=None):
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data",
+                        help="data directory (default: <repo>/data)")
+    parser.add_argument("--models-dir", type=Path, default=ROOT / "models",
+                        help="model directory (default: <repo>/models)")
+    parser.add_argument("--out-dir", type=Path, default=OUT,
+                        help="candidate weights/results directory "
+                             "(default: <repo>/results/q3mod56)")
+    args = parser.parse_args(argv)
+    OUT = args.out_dir
+    required = [args.data_dir / "pen_styles_processed.npz",
+                args.data_dir / "handwriting_synth.npz",
+                args.models_dir / "gole_two_head_fontonly.keras",
+                args.models_dir / "gole_q3_b2_penstyles.keras"]
+    missing = [q for q in required if not q.is_file()]
+    if missing:
+        print("Missing required input(s):", file=sys.stderr)
+        for q in missing:
+            print(f"  {q}", file=sys.stderr)
+        print("Setup: the pen-styles dataset is not redistributed in this "
+              "repo; extract it under data/pen_styles/ and run "
+              "scripts/q3_penstyles.py to create "
+              "data/pen_styles_processed.npz and the B2 weights. Run "
+              "scripts/gen_handwriting.py for data/handwriting_synth.npz. "
+              "models/gole_two_head_fontonly.keras is included in this "
+              "repo (see models/README.md).", file=sys.stderr)
+        return 2
+    OUT.mkdir(parents=True, exist_ok=True)
     import tensorflow as tf
     from tensorflow import keras
     from common import set_seeds
 
-    d = np.load(os.path.join(ROOT, "data/pen_styles_processed.npz"),
+    d = np.load(args.data_dir / "pen_styles_processed.npz",
                 allow_pickle=True)
     X, y, prof = d["X"], d["y"], d["profile"]
     split = d["split"].astype(str)
@@ -105,9 +133,9 @@ def main():
         return {"main": yy // 10, "modifier": yy % 10}
 
     a2 = tf.keras.models.load_model(
-        os.path.join(ROOT, "models/gole_two_head_fontonly.keras"))
+        args.models_dir / "gole_two_head_fontonly.keras")
     b2 = tf.keras.models.load_model(
-        os.path.join(ROOT, "models/gole_q3_b2_penstyles.keras"))
+        args.models_dir / "gole_q3_b2_penstyles.keras")
 
     results = {"protocol": {
         "train_profiles": "SIM01-SIM21 (n=10500)",
@@ -227,7 +255,7 @@ def main():
         return Xa[idx], ya[idx]
 
     def combo_train():
-        hw = np.load(os.path.join(ROOT, "data/handwriting_synth.npz"))
+        hw = np.load(args.data_dir / "handwriting_synth.npz")
         m = hw["profile"] <= 20  # SYN001-SYN021 train profiles only
         Xa = np.concatenate([X[tr], hw["X"][m]], 0)
         ya = np.concatenate([y[tr], hw["y"][m]], 0)
@@ -308,8 +336,9 @@ def main():
                   indent=2)
 
     json.dump(results, open(os.path.join(OUT, "attempts.json"), "w"), indent=2)
-    print("DONE", os.path.join(OUT, "attempts.json"))
+    print("DONE", OUT / "attempts.json")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

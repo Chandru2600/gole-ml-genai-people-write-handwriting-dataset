@@ -27,19 +27,20 @@ Deterministic seed 20261225.
 
 Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in
 """
+import argparse
 import csv
 import json
 import os
 import sys
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _HERE)  # sibling scripts in scripts/
-sys.path.insert(0, os.path.normpath(os.path.join(_HERE, "..", "src")))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling scripts
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from common import normalise_glyph, SEED  # noqa: E402
 # labels.py is not part of this repo; resolve the font locally.
 def _resolve_pua_ttf():
@@ -54,7 +55,7 @@ def _resolve_pua_ttf():
     env = os.environ.get("GOLE_PUA_TTF")
     if env:
         return env
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = Path(__file__).resolve().parent
     rels = [
         os.path.join("node_modules", "@esetu-solutions",
                      "gole-number-system-fonts", "fonts", "PUA",
@@ -65,9 +66,8 @@ def _resolve_pua_ttf():
                      "gole-number-system-fonts", "fonts", "PUA",
                      "GoleStandard_PUA.ttf"),
     ]
-    candidates = [os.path.join(base, rel)
-                  for base in (os.path.normpath(os.path.join(here, "..")),
-                               here, os.getcwd())
+    candidates = [str(Path(base) / rel)
+                  for base in (here.parent, here, Path.cwd())
                   for rel in rels]
     for cand in candidates:
         if os.path.isfile(cand):
@@ -77,7 +77,7 @@ def _resolve_pua_ttf():
 
 GOLE_PUA_TTF = _resolve_pua_ttf()
 
-ROOT = os.path.normpath(os.path.join(_HERE, ".."))  # repo root
+ROOT = Path(__file__).resolve().parents[1]  # repo root
 
 # Expected repo layout (all paths below are repo-relative):
 #   data/kaggle/{metadata.csv,labels.csv,images/...}  Kaggle dataset
@@ -87,8 +87,8 @@ ROOT = os.path.normpath(os.path.join(_HERE, ".."))  # repo root
 #   results/  metrics JSON + plots written by the training/eval scripts
 #   node_modules/  from `npm install @gole-number-system/gole-core`
 #       (bundles the official GoleStandard fonts; or set $GOLE_PUA_TTF)
-DATA = os.path.join(ROOT, "data")
-RESULTS = os.path.join(ROOT, "results")
+DATA = ROOT / "data"
+RESULTS = ROOT / "results"
 
 N_PROFILES = 30
 N_PAIRS = 100
@@ -231,7 +231,30 @@ def transform(base, cfg, rng):
     return np.clip(a, 0, 255).astype(np.uint8)
 
 
-def main():
+def main(argv=None):
+    global DATA, RESULTS, GOLE_PUA_TTF
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data-dir", type=Path, default=DATA,
+                        help="output data directory (default: <repo>/data)")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS,
+                        help="output results directory "
+                             "(default: <repo>/results)")
+    parser.add_argument("--font", default=None,
+                        help="path to GoleStandard_PUA.ttf "
+                             "(default: $GOLE_PUA_TTF or node_modules/...)")
+    args = parser.parse_args(argv)
+    DATA, RESULTS = args.data_dir, args.results_dir
+    if args.font:
+        GOLE_PUA_TTF = args.font
+    if not os.path.isfile(GOLE_PUA_TTF):
+        print(f"Official GoleStandard PUA font not found: {GOLE_PUA_TTF}",
+              file=sys.stderr)
+        print("Setup: run `npm install @gole-number-system/gole-core` in "
+              "the repository root (bundles the fonts package), or "
+              "`python scripts/download_fonts.py`, or pass --font PATH / "
+              "set GOLE_PUA_TTF. The font is not bundled in this repo.",
+              file=sys.stderr)
+        return 2
     t0 = time.time()
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(RESULTS, exist_ok=True)
@@ -400,4 +423,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

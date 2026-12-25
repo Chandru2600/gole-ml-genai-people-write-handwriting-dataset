@@ -15,18 +15,17 @@ only aggregate metrics/figures and our own trained B2 weights are.
 Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in
 AI assistance disclosure: prepared with AI assistance; all numbers measured.
 """
-import csv, hashlib, json, os, sys, collections, shutil
+import argparse, csv, hashlib, json, os, sys, collections
+from pathlib import Path
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, ".."))
-REPO = os.path.join(ROOT, "repos/gole-ml-genai-people-write-handwriting-dataset")
-sys.path.insert(0, HERE)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 from common import set_seeds, normalise_glyph  # noqa: E402
 
 NAVY, TEAL, MID, LIGHT = "#12355b", "#0f766e", "#3d7ea6", "#7aa7c7"
-PS = os.path.join(ROOT, "data/pen_styles")
+PS = ROOT / "data" / "pen_styles"
 
 
 def metrics(model, X, y, profiles=None):
@@ -78,7 +77,46 @@ def phash16(gray64):
     return a  # placeholder, real hashing done vectorised in main
 
 
-def main():
+def main(argv=None):
+    global PS
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--pen-styles-dir", type=Path, default=PS,
+                        help="extracted pen-styles dataset directory with "
+                             "manifest.csv/profiles.json/samples/ "
+                             "(default: <repo>/data/pen_styles)")
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data",
+                        help="data directory (default: <repo>/data)")
+    parser.add_argument("--models-dir", type=Path, default=ROOT / "models",
+                        help="model directory (default: <repo>/models)")
+    parser.add_argument("--results-dir", type=Path,
+                        default=ROOT / "results",
+                        help="output results directory "
+                             "(default: <repo>/results)")
+    args = parser.parse_args(argv)
+    PS = args.pen_styles_dir
+    required = [PS / "manifest.csv", PS / "profiles.json",
+                args.data_dir / "handwriting_synth.npz",
+                args.data_dir / "handwriting_synth_unseen031_035.npz",
+                args.models_dir / "gole_q3_a1_kaggle_printed.keras",
+                args.models_dir / "gole_two_head_fontonly.keras",
+                args.models_dir / "gole_handwriting_synth.keras"]
+    missing = [q for q in required if not q.is_file()]
+    if missing:
+        print("Missing required input(s):", file=sys.stderr)
+        for q in missing:
+            print(f"  {q}", file=sys.stderr)
+        print("Setup: the pen-styles dataset is not redistributed in this "
+              "repo (see docs/pen_styles_virtual_writers.md); extract the "
+              "user-provided Pen_Styles_15000 zip so manifest.csv, "
+              "profiles.json and samples/ are under data/pen_styles/ (or "
+              "pass --pen-styles-dir). Run scripts/gen_handwriting.py and "
+              "scripts/q3_virtual_writers.py for the synthetic .npz "
+              "files. The three .keras models are included in models/ "
+              "(see models/README.md).", file=sys.stderr)
+        return 2
+    args.data_dir.mkdir(parents=True, exist_ok=True)
+    args.models_dir.mkdir(parents=True, exist_ok=True)
+    args.results_dir.mkdir(parents=True, exist_ok=True)
     set_seeds()
     from PIL import Image
     rows = list(csv.DictReader(open(os.path.join(PS, "manifest.csv"))))
@@ -114,7 +152,7 @@ def main():
         X[i, :, :, 0] = normalise_glyph(a)   # ink=1, bbox crop, 32x32
         raw_small[i] = np.asarray(im.resize((32, 32), Image.LANCZOS), np.float32)
         y[i] = int(r["pair"]); prof[i] = int(r["profile"][3:]); split[i] = r["split"]
-    np.savez_compressed(os.path.join(ROOT, "data/pen_styles_processed.npz"),
+    np.savez_compressed(args.data_dir / "pen_styles_processed.npz",
                         X=X, y=y, profile=prof, split=split.astype(str))
 
     def dup_groups(hashes):
@@ -215,8 +253,9 @@ def main():
         "normalised_ink_mean_by_split": {s: float(X[split == s].mean())
                                          for s in ("train", "validation", "test")},
         "style_parameters": style_summary,
-        "sheets_present": len([f for f in os.listdir(os.path.join(PS, "sheets"))
-                               if f.endswith(".png")]),
+        "sheets_present": len([f for f in os.listdir(PS / "sheets")
+                               if f.endswith(".png")])
+        if os.path.isdir(PS / "sheets") else 0,
         "visual_spot_check": ("Internal contact sheet (6 profiles x 7 pairs, rep 1, "
                               "not redistributed): same pair shows consistent glyph "
                               "structure across profiles with visible slant/weight "
@@ -227,9 +266,9 @@ def main():
     # ---------- models ----------
     import tensorflow as tf
     from tensorflow import keras
-    a1 = tf.keras.models.load_model(os.path.join(ROOT, "models/gole_q3_a1_kaggle_printed.keras"))
-    a2 = tf.keras.models.load_model(os.path.join(ROOT, "models/gole_two_head_fontonly.keras"))
-    b = tf.keras.models.load_model(os.path.join(ROOT, "models/gole_handwriting_synth.keras"))
+    a1 = tf.keras.models.load_model(args.models_dir / "gole_q3_a1_kaggle_printed.keras")
+    a2 = tf.keras.models.load_model(args.models_dir / "gole_two_head_fontonly.keras")
+    b = tf.keras.models.load_model(args.models_dir / "gole_handwriting_synth.keras")
 
     pen_profiles_te = np.array([f"SIM{p:02d}" for p in prof[te]])
     evals = {}
@@ -261,7 +300,7 @@ def main():
                   epochs=14, batch_size=128, verbose=2,
                   callbacks=[keras.callbacks.EarlyStopping(
                       monitor="val_loss", patience=5, restore_best_weights=True)])
-    b2_path = os.path.join(ROOT, "models/gole_q3_b2_penstyles.keras")
+    b2_path = args.models_dir / "gole_q3_b2_penstyles.keras"
     b2.save(b2_path)
     m_b2, pred_b2, conf_b2 = metrics(b2, X[te], y[te], pen_profiles_te)
     evals["B2_penstyles_trained"] = m_b2
@@ -269,11 +308,11 @@ def main():
           "epochs", len(hist.history["loss"]))
 
     # ---------- cross-dataset: our SYN test + unseen ----------
-    hw = np.load(os.path.join(ROOT, "data/handwriting_synth.npz"))
+    hw = np.load(args.data_dir / "handwriting_synth.npz")
     m_te = hw["profile"] >= 25
     syn_te = (hw["X"][m_te], hw["y"][m_te],
               np.array([f"SYN{p+1:03d}" for p in hw["profile"][m_te]]))
-    un = np.load(os.path.join(ROOT, "data/handwriting_synth_unseen031_035.npz"))
+    un = np.load(args.data_dir / "handwriting_synth_unseen031_035.npz")
     syn_un = (un["X"], un["y"], np.array([f"SYN{p+1:03d}" for p in un["profile"]]))
     cross = {}
     for name, model in [("A1_kaggle_printed_reproduction", a1), ("A2_font_printed", a2),
@@ -293,7 +332,7 @@ def main():
     results = {
         "genuine_writers": 0,
         "dataset": "User-provided synthetic pen-style dataset (Pen_Styles_15000 zip): "
-                   30 distinct virtual writer profiles SIM01-SIM30, 15,000 samples, writer-independent split. Provenance: simulated/synthetic. "
+                   "30 distinct virtual writer profiles SIM01-SIM30, 15,000 samples, writer-independent split. Provenance: simulated/synthetic. "
                    "NOT human handwriting; zero human participants.",
         "attribution": "Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in",
         "licence_decision": {
@@ -336,10 +375,9 @@ def main():
             "A2_font_printed": 0.88, "B_synth_trained": 0.9892,
             "unseen_syn031_035": {"A1": 0.598, "A2": 0.848, "B": 0.986}},
     }
-    for dest in [os.path.join(ROOT, "results/q3_penstyles_metrics.json"),
-                 os.path.join(REPO, "results/q3_penstyles_metrics.json")]:
-        json.dump(results, open(dest, "w"), indent=2)
-    shutil.copy(b2_path, os.path.join(REPO, "models/gole_q3_b2_penstyles.keras"))
+    json.dump(results,
+              open(args.results_dir / "q3_penstyles_metrics.json", "w"),
+              indent=2)
 
     # ---------- figures (aggregate only, navy/teal, large labels) ----------
     import matplotlib
@@ -367,7 +405,7 @@ def main():
     ax.set_title("Q3 model x dataset accuracy (all synthetic; genuine writers = 0)")
     ax.legend(loc="upper left", bbox_to_anchor=(0.01,0.42), framealpha=0.95); ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    for d in [os.path.join(ROOT, "results"), os.path.join(REPO, "results")]:
+    for d in [args.results_dir]:
         fig.savefig(os.path.join(d, "q3_penstyles_model_comparison.png"), dpi=150)
     plt.close(fig)
 
@@ -384,7 +422,7 @@ def main():
     ax.set_title("Pen-styles profile-wise accuracy (virtual profiles, not people)")
     ax.legend(ncol=2, loc="lower left"); ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    for d in [os.path.join(ROOT, "results"), os.path.join(REPO, "results")]:
+    for d in [args.results_dir]:
         fig.savefig(os.path.join(d, "q3_penstyles_profile_accuracy.png"), dpi=150)
     plt.close(fig)
 
@@ -407,7 +445,7 @@ def main():
     ax.set_title("Ink fraction by split")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    for d in [os.path.join(ROOT, "results"), os.path.join(REPO, "results")]:
+    for d in [args.results_dir]:
         fig.savefig(os.path.join(d, "q3_penstyles_style_parameters.png"), dpi=150)
     plt.close(fig)
 
@@ -421,11 +459,12 @@ def main():
     axes[0].set_ylabel("True -> predicted pair")
     fig.suptitle("Top confusions on pen-styles test (counts, n=2,500)", fontsize=15)
     fig.tight_layout()
-    for d in [os.path.join(ROOT, "results"), os.path.join(REPO, "results")]:
+    for d in [args.results_dir]:
         fig.savefig(os.path.join(d, "q3_penstyles_top_confusions.png"), dpi=150)
     plt.close(fig)
     print("DONE", json.dumps(table, indent=1))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

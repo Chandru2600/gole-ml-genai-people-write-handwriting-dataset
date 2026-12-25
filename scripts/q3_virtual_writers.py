@@ -12,12 +12,13 @@ gallery. No human identities, consent, or signatures are simulated.
 Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in
 AI assistance disclosure: prepared with AI assistance; numbers measured.
 """
-import json, os, sys, time
+import argparse, json, os, sys, time
+from pathlib import Path
 import numpy as np
 
-R = os.path.expanduser("~/workspace/esetu-assessment")
-REPO = os.path.join(R, "repos/gole-ml-genai-people-write-handwriting-dataset")
-sys.path.insert(0, os.path.join(R, "shared"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling scripts
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 from common import normalise_glyph  # noqa: E402
 import gen_handwriting as gh  # noqa: E402
@@ -87,12 +88,42 @@ def descriptor(c):
     return ", ".join(traits)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data",
+                        help="data directory (default: <repo>/data)")
+    parser.add_argument("--models-dir", type=Path, default=ROOT / "models",
+                        help="model directory (default: <repo>/models)")
+    parser.add_argument("--results-dir", type=Path,
+                        default=ROOT / "results",
+                        help="output results directory "
+                             "(default: <repo>/results)")
+    args = parser.parse_args(argv)
+    required = [args.data_dir / "handwriting_synth.npz",
+                args.data_dir / "handwriting_style_configs.json",
+                args.models_dir / "gole_q3_a1_kaggle_printed.keras",
+                args.models_dir / "gole_two_head_fontonly.keras",
+                args.models_dir / "gole_handwriting_synth.keras"]
+    missing = [q for q in required if not q.is_file()]
+    if not os.path.isfile(gh.GOLE_PUA_TTF):
+        missing.append(Path(gh.GOLE_PUA_TTF))
+    if missing:
+        print("Missing required input(s):", file=sys.stderr)
+        for q in missing:
+            print(f"  {q}", file=sys.stderr)
+        print("Setup: run `npm install @gole-number-system/gole-core` for "
+              "the official font (or set GOLE_PUA_TTF), then "
+              "`python scripts/gen_handwriting.py` for the synthetic "
+              "dataset/configs. The three .keras models are included in "
+              "models/ (see models/README.md).", file=sys.stderr)
+        return 2
+    args.data_dir.mkdir(parents=True, exist_ok=True)
+    args.results_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    hw = np.load(os.path.join(R, "data/handwriting_synth.npz"))
+    hw = np.load(args.data_dir / "handwriting_synth.npz")
     X, y, prof = hw["X"], hw["y"], hw["profile"]
-    cfg = json.load(open(os.path.join(
-        R, "data/handwriting_style_configs.json")))["profiles"]
+    cfg = json.load(open(
+        args.data_dir / "handwriting_style_configs.json"))["profiles"]
     for i, c in enumerate(UNSEEN):
         c.update({"profile_index": 30 + i, "synthetic": True,
                   "stroke_operation": ("dilate_ink" if c["stroke_thickness_delta"] > 0
@@ -120,14 +151,14 @@ def main():
                     rejects += 1
                 Xu[idx, :, :, 0] = g; yu[idx] = pair; pu[idx] = pi; idx += 1
         print(c["profile_id"], c["archetype"], "done", flush=True)
-    np.savez_compressed(os.path.join(R, "data/handwriting_synth_unseen031_035.npz"),
+    np.savez_compressed(args.data_dir / "handwriting_synth_unseen031_035.npz",
                         X=Xu, y=yu, profile=pu)
     json.dump({"description": "5 completely unseen SYNTHETIC virtual-writer "
                "profiles SYN031-SYN035 (NOT human volunteers; genuine "
                "writers 0), generated 2026-12-25 V2 with explicit archetypes "
                "via gen_handwriting.transform, seed 20261226.",
                "profiles": UNSEEN, "qc_rejects_regenerated": rejects},
-              open(os.path.join(R, "data/handwriting_unseen_configs.json"), "w"),
+              open(args.data_dir / "handwriting_unseen_configs.json", "w"),
               indent=2)
 
     # --- diversity quantification ---
@@ -185,7 +216,7 @@ def main():
               "B_synthetic_handwriting_trained": "gole_handwriting_synth.keras"}
     unseen_eval = {}
     for mk, fn in models.items():
-        m = tf.keras.models.load_model(os.path.join(R, "models", fn))
+        m = tf.keras.models.load_model(args.models_dir / fn)
         mp, up = m.predict(Xu, batch_size=256, verbose=0)
         pred = mp.argmax(1) * 10 + up.argmax(1)
         conf = np.sqrt(mp.max(1) * up.max(1))
@@ -240,9 +271,9 @@ def main():
             "model B unchanged, add SYN031-035 as a completely unseen "
             "generalisation test instead of retraining.",
         "runtime_seconds": round(time.time() - t0, 1)}
-    for d in (os.path.join(R, "results"), os.path.join(REPO, "results")):
-        json.dump(out, open(os.path.join(d, "q3_virtual_writers.json"), "w"),
-                  indent=2)
+    json.dump(out,
+              open(args.results_dir / "q3_virtual_writers.json", "w"),
+              indent=2)
 
     # --- contact sheets + gallery ---
     import matplotlib
@@ -251,9 +282,7 @@ def main():
     plt.rcParams.update({"font.size": 11})
     Xall = np.concatenate([X, Xu]); yall = np.concatenate([y, yu])
     pall = np.concatenate([prof, pu])
-    for d in (os.path.join(R, "results/virtual_writers"),
-              os.path.join(REPO, "results/virtual_writers")):
-        os.makedirs(d, exist_ok=True)
+    os.makedirs(args.results_dir / "virtual_writers", exist_ok=True)
     for c in all_cfg:
         pi = c["profile_index"]
         fig, axes = plt.subplots(10, 10, figsize=(10, 10.6))
@@ -267,8 +296,7 @@ def main():
                      f"human volunteer)\n{descriptor(c)}",
                      color=NAVY, fontweight="bold", fontsize=13)
         fig.tight_layout(rect=[0, 0, 1, 0.95])
-        for d in (os.path.join(R, "results/virtual_writers"),
-                  os.path.join(REPO, "results/virtual_writers")):
+        for d in [args.results_dir / "virtual_writers"]:
             fig.savefig(os.path.join(d, f"{c['profile_id']}_contact_sheet.png"),
                         dpi=110, bbox_inches="tight", facecolor="white")
         plt.close(fig)
@@ -292,7 +320,7 @@ def main():
                  "genuine writers = 0", color=NAVY, fontweight="bold",
                  fontsize=15)
     fig.tight_layout(rect=[0.06, 0, 1, 0.985])
-    for d in (os.path.join(R, "results"), os.path.join(REPO, "results")):
+    for d in [args.results_dir]:
         fig.savefig(os.path.join(d, "q3_virtual_writer_gallery.png"), dpi=130,
                     bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -300,7 +328,8 @@ def main():
                      indent=2))
     print("diversity within/across", diversity["same_class_cosine_within_profile"],
           diversity["same_class_cosine_across_profiles"])
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,11 +1,11 @@
 """Q3: printed-only vs synthetic-handwriting-trained comparison on
 held-out synthetic profiles (NOT human writers; genuine writers = 0)."""
-import json, os, sys
+import argparse, json, os, sys
+from pathlib import Path
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _HERE)  # sibling scripts in scripts/
-sys.path.insert(0, os.path.normpath(os.path.join(_HERE, "..", "src")))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling scripts
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 from common import set_seeds
 from model import build_two_head
@@ -37,7 +37,7 @@ def augment_copies(X, y, copies=24, seed=7):
     return np.concatenate(Xs), np.concatenate(ys)
 
 
-ROOT = os.path.normpath(os.path.join(_HERE, ".."))  # repo root
+ROOT = Path(__file__).resolve().parents[1]  # repo root
 
 # Expected repo layout (all paths below are repo-relative):
 #   data/kaggle/{metadata.csv,labels.csv,images/...}  Kaggle dataset
@@ -82,13 +82,41 @@ def full_metrics(model, X, y):
             "per_class_acc": per_class}, pred
 
 
-def main():
-    os.makedirs(os.path.join(ROOT, "models"), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data",
+                        help="input data directory (default: <repo>/data)")
+    parser.add_argument("--models-dir", type=Path, default=ROOT / "models",
+                        help="model directory (default: <repo>/models)")
+    parser.add_argument("--results-dir", type=Path,
+                        default=ROOT / "results",
+                        help="output results directory "
+                             "(default: <repo>/results)")
+    args = parser.parse_args(argv)
+    required = [args.data_dir / "handwriting_synth.npz",
+                args.data_dir / "kaggle_glyphs.npz",
+                args.models_dir / "gole_two_head_fontonly.keras"]
+    missing = [q for q in required if not q.is_file()]
+    if missing:
+        print("Missing required input(s):", file=sys.stderr)
+        for q in missing:
+            print(f"  {q}", file=sys.stderr)
+        print("Setup: `python scripts/gen_handwriting.py` creates "
+              "data/handwriting_synth.npz (needs the official font, see "
+              "README). data/kaggle_glyphs.npz is the extracted Kaggle "
+              "glyph set (Kaggle data is not redistributed; download it "
+              "with scripts/download_dataset.py under your own account "
+              "and place the extracted glyphs file there, or pass "
+              "--data-dir). models/gole_two_head_fontonly.keras is "
+              "included in this repo (see models/README.md).",
+              file=sys.stderr)
+        return 2
+    args.models_dir.mkdir(parents=True, exist_ok=True)
+    args.results_dir.mkdir(parents=True, exist_ok=True)
     set_seeds()
     import tensorflow as tf
     from tensorflow import keras
-    hw = np.load(os.path.join(ROOT, "data/handwriting_synth.npz"))
+    hw = np.load(args.data_dir / "handwriting_synth.npz")
     X, y, prof = hw["X"], hw["y"], hw["profile"]
     tr, va, te = prof <= 20, (prof >= 21) & (prof <= 24), prof >= 25
     print("handwriting splits", tr.sum(), va.sum(), te.sum())
@@ -97,7 +125,7 @@ def main():
                                   "validation": "SYN022-SYN025",
                                   "test": "SYN026-SYN030"}}
     # Model A1: Kaggle printed-only (train split glyphs, augmented)
-    kag = np.load(os.path.join(ROOT, "data/kaggle_glyphs.npz"))
+    kag = np.load(args.data_dir / "kaggle_glyphs.npz")
     ks = kag["split"]
     Xa, ya = augment_copies(kag["X"][ks == "train"],
                             kag["y"][ks == "train"], copies=24)
@@ -106,8 +134,8 @@ def main():
     results["model_A1_kaggle_printed_only"], _ = full_metrics(
         a1, X[te], y[te])
     # Model A2: font-printed model (shared main, font-only weights)
-    a2 = tf.keras.models.load_model(os.path.join(
-        ROOT, "models/gole_two_head_fontonly.keras"))
+    a2 = tf.keras.models.load_model(
+        args.models_dir / "gole_two_head_fontonly.keras")
     results["model_A2_font_printed"], _ = full_metrics(a2, X[te], y[te])
     # Model B: fine-tune A2 on synthetic handwriting train profiles
     b = keras.models.clone_model(a2); b.set_weights(a2.get_weights())
@@ -123,7 +151,7 @@ def main():
     results["model_B_handwriting_synth_trained"], pred = full_metrics(
         b, X[te], y[te])
     results["model_B_epochs"] = len(hist.history["loss"])
-    b.save(os.path.join(ROOT, "models/gole_handwriting_synth.keras"))
+    b.save(args.models_dir / "gole_handwriting_synth.keras")
     # confusion matrix plot (pair level, aggregated main/modifier errors)
     import matplotlib
     matplotlib.use("Agg")
@@ -140,14 +168,15 @@ def main():
     for i, a in enumerate(accs):
         ax.text(i, a * 100 + 1, f"{a*100:.1f}%", ha="center")
     fig.tight_layout()
-    fig.savefig(os.path.join(ROOT, "results/q3_model_comparison.png"),
+    fig.savefig(args.results_dir / "q3_model_comparison.png",
                 dpi=150)
     print(json.dumps({k: v for k, v in results.items()
                       if not isinstance(v, dict) or "pair_acc" in v},
                      indent=2)[:4000])
-    json.dump(results, open(os.path.join(
-        ROOT, "results/q3_metrics.json"), "w"), indent=2)
+    json.dump(results, open(args.results_dir / "q3_metrics.json", "w"),
+              indent=2)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -30,10 +30,11 @@ Private Limited.
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FONT_REL = os.path.join(
     "node_modules", "@esetu-solutions", "gole-number-system-fonts",
     "fonts", "PUA", "GoleStandard_PUA.ttf")
@@ -47,8 +48,8 @@ def find_font(explicit):
         candidates.append(explicit)
     if os.environ.get("GOLE_PUA_TTF"):
         candidates.append(os.environ["GOLE_PUA_TTF"])
-    candidates.append(os.path.join(REPO_ROOT, DEFAULT_FONT_REL))
-    candidates.append(os.path.join(os.getcwd(), DEFAULT_FONT_REL))
+    candidates.append(str(REPO_ROOT / DEFAULT_FONT_REL))
+    candidates.append(str(Path.cwd() / DEFAULT_FONT_REL))
     for path in candidates:
         if path and os.path.isfile(path):
             return path
@@ -81,8 +82,8 @@ def main(argv=None):
     parser.add_argument("--font", default=None,
                         help="path to GoleStandard_PUA.ttf "
                              "(default: $GOLE_PUA_TTF or node_modules/...)")
-    parser.add_argument("--out", default=os.path.join(REPO_ROOT, "app",
-                                                      "reference"),
+    parser.add_argument("--out", type=Path,
+                        default=REPO_ROOT / "app" / "reference",
                         help="output directory (default: app/reference)")
     parser.add_argument("--size", type=int, default=256,
                         help="image size in px, square (default: 256)")
