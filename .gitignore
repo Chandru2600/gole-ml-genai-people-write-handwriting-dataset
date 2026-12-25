@@ -7,3 +7,5 @@ data/
 .DS_Store
 node_modules/
 .pytest_cache/
+results/q3mod56/
+gole-number-system-fonts/
