@@ -184,3 +184,20 @@ This dataset card, the generation code, and the collection instruments
 were prepared with AI assistance as part of the eSetu Gole ML
 assessment. The synthetic samples are programmatic transforms of
 official-font glyphs, not AI-generated handwriting and not human data.
+
+## Pen-styles virtual writer profiles (V2 addition, 2026-12-25)
+
+User-provided simulated pen-style dataset: 30 distinct virtual writer
+profiles (SIM01-SIM30), 15,000 samples, writer-independent split
+(train 10,500 / validation 2,000 / test 2,500). Synthetic provenance,
+zero human participants; genuine writers remain 0 and the collection
+app is ready for real volunteers. Verification, licence decision
+(dataset/sheets/sample images not redistributed — aggregate results
+only), preprocessing, profile-wise results and confusion analysis:
+`docs/pen_styles_virtual_writers.md` and
+`results/q3_penstyles_metrics.json`. B2 (pen-styles-trained, Model B
+recipe) held-out test accuracy 97.84% on SIM26-SIM30. Adopted Model
+B3 (B2 recipe on pen-styles train SIM01-SIM21 + our SYN001-SYN021
+train profiles, validation SIM22-SIM25; selected on validation among
+six modifier-5/6 candidates) held-out test accuracy 99.40% on
+SIM26-SIM30, modifier 5->6 confusions 22 -> 1.
