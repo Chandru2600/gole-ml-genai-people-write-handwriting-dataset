@@ -16,14 +16,15 @@ import math
 import os
 import sys
 import tempfile
+from pathlib import Path
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.normpath(os.path.join(_HERE, "..", "src")))
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import gole_adapter as g  # noqa: E402
 from common import check_pair, normalise_glyph, validate_tracking  # noqa: E402
 
-VECTORS_PATH = os.path.join(_HERE, "test_vectors.json")
+VECTORS_PATH = _HERE / "test_vectors.json"
 SKIPPED = []
 
 
@@ -138,7 +139,7 @@ def test_adapter_string_preserving_round_trip():
 
 def test_reference_glyphs_present():
     """The collection app needs one reference image per pair (00-99)."""
-    ref_dir = os.path.normpath(os.path.join(_HERE, "..", "app", "reference"))
+    ref_dir = _HERE.parent / "app" / "reference"
     if not os.path.isdir(ref_dir):
         SKIPPED.append("app/reference/ not present")
         return
@@ -148,7 +149,7 @@ def test_reference_glyphs_present():
 
 
 def _load_result(name):
-    path = os.path.normpath(os.path.join(_HERE, "..", "results", name))
+    path = _HERE.parent / "results" / name
     if not os.path.isfile(path):
         SKIPPED.append(f"results/{name} not present")
         return None
