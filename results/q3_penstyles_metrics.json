@@ -1,0 +1,4512 @@
+{
+  "genuine_writers": 0,
+  "dataset": "User-provided synthetic pen-style dataset (Pen_Styles_15000 zip): 30 distinct virtual writer profiles SIM01-SIM30, 15,000 samples, writer-independent split. Provenance: simulated/synthetic; NOT human-written, zero human participants, genuine writers = 0. Collection app ready for real volunteers.",
+  "attribution": "Gole Number System(TM) by eSetu Solutions Pvt. Ltd. - https://www.esetu.in",
+  "licence_decision": {
+    "file_in_zip": "Gole_Licence.md = Gole Number System Community Licence v1.0",
+    "assessment": "The licence covers Gole Materials (system/fonts/artwork/software) for non-commercial use with attribution (cl.2.1) and restricts redistribution of fonts/symbol artwork to unmodified form with attribution + licence included (cl.3 integrity). It is not a dataset licence from the pen-styles dataset creator, and the samples are transformed/altered glyph renderings, so clear permission to republish the sample images/sheets to public GitHub is not established.",
+    "decision": "Conservative: dataset, sheets and sample images are NOT copied into the public repo and no sample-image figures are published. Only aggregate metrics/figures, provenance description, and our own trained B2/B3 weights (with training-data provenance noted) are included."
+  },
+  "preprocessing": "64x64 grayscale, dark ink on white (corner mean ~255, same polarity normalise_glyph expects; no inversion). Shared normalise_glyph: ink bbox crop (threshold <160, 12% pad), square pad, LANCZOS resize to 32x32, invert to ink=1 float32. Identical to A1/A2/B training preprocessing.",
+  "verification": {
+    "manifest_rows": 15000,
+    "missing_files": 0,
+    "filename_manifest_mismatches": 0,
+    "profile_split_mismatches_vs_profiles_json": 0,
+    "source_values": {
+      "synthetic": 15000
+    },
+    "splits": {
+      "train": {
+        "n": 10500,
+        "profiles": [
+          "SIM01",
+          "SIM02",
+          "SIM03",
+          "SIM04",
+          "SIM05",
+          "SIM06",
+          "SIM07",
+          "SIM08",
+          "SIM09",
+          "SIM10",
+          "SIM11",
+          "SIM12",
+          "SIM13",
+          "SIM14",
+          "SIM15",
+          "SIM16",
+          "SIM17",
+          "SIM18",
+          "SIM19",
+          "SIM20",
+          "SIM21"
+        ],
+        "per_profile_min_max": [
+          500,
+          500
+        ],
+        "per_class_min_max": [
+          105,
+          105
+        ],
+        "classes": 100
+      },
+      "validation": {
+        "n": 2000,
+        "profiles": [
+          "SIM22",
+          "SIM23",
+          "SIM24",
+          "SIM25"
+        ],
+        "per_profile_min_max": [
+          500,
+          500
+        ],
+        "per_class_min_max": [
+          20,
+          20
+        ],
+        "classes": 100
+      },
+      "test": {
+        "n": 2500,
+        "profiles": [
+          "SIM26",
+          "SIM27",
+          "SIM28",
+          "SIM29",
+          "SIM30"
+        ],
+        "per_profile_min_max": [
+          500,
+          500
+        ],
+        "per_class_min_max": [
+          25,
+          25
+        ],
+        "classes": 100
+      }
+    },
+    "profile_overlap_across_splits": {
+      "train_vs_validation": [],
+      "train_vs_test": [],
+      "validation_vs_test": []
+    },
+    "image_sizes": {
+      "64x64": 15000
+    },
+    "image_modes": {
+      "L": 15000
+    },
+    "pixel_min_overall": 34,
+    "pixel_max_overall": 255,
+    "corner_pixel_mean": 255.0,
+    "exact_duplicates_file_bytes_sha256": {
+      "unique": 15000,
+      "duplicate_hash_groups": 0,
+      "samples_in_duplicate_groups": 0
+    },
+    "exact_duplicates_pixel_arrays_sha256": {
+      "unique": 15000,
+      "duplicate_hash_groups": 0,
+      "samples_in_duplicate_groups": 0
+    },
+    "near_duplicates_phash16": [
+      {
+        "pair": "test_vs_train",
+        "pairs_compared": 26250000,
+        "hamming_le_10_of_256": 0,
+        "hamming_le_20_of_256": 1,
+        "per_sample_min_hamming_median": 56.0,
+        "per_sample_min_hamming_min": 20
+      },
+      {
+        "pair": "validation_vs_train",
+        "pairs_compared": 21000000,
+        "hamming_le_10_of_256": 0,
+        "hamming_le_20_of_256": 3,
+        "per_sample_min_hamming_median": 48.0,
+        "per_sample_min_hamming_min": 18
+      },
+      {
+        "pair": "test_vs_validation",
+        "pairs_compared": 5000000,
+        "hamming_le_10_of_256": 0,
+        "hamming_le_20_of_256": 0,
+        "per_sample_min_hamming_median": 62.0,
+        "per_sample_min_hamming_min": 22
+      }
+    ],
+    "ink_fraction_below_160": {
+      "mean": 0.06477164713541667,
+      "std": 0.01682633549345078,
+      "min": 0.016357421875,
+      "max": 0.134033203125,
+      "by_split_mean": {
+        "train": 0.06443956938244047,
+        "validation": 0.0621796875,
+        "test": 0.06823994140625
+      }
+    },
+    "raw_pixel_mean": {
+      "mean": 241.87986326497395,
+      "min": 227.567138671875,
+      "max": 251.333740234375
+    },
+    "normalised_ink_mean_by_split": {
+      "train": 0.10011976957321167,
+      "validation": 0.1026112511754036,
+      "test": 0.11014243215322495
+    },
+    "style_parameters": {
+      "parameters": {
+        "slant": {
+          "min": -0.2998587122116511,
+          "max": 0.4323444069537075,
+          "mean": 0.09417143565532973,
+          "std": 0.23447234506578482
+        },
+        "angle": {
+          "min": -0.12859620953844683,
+          "max": 0.11640339326411643,
+          "mean": -0.012639799639570123,
+          "std": 0.07023022521822708
+        },
+        "size": {
+          "min": 0.8190378037789081,
+          "max": 0.9870455568270039,
+          "mean": 0.900152855361883,
+          "std": 0.051150141536410995
+        },
+        "width": {
+          "min": 0.7194932117753166,
+          "max": 1.133081257700958,
+          "mean": 0.9375200335837527,
+          "std": 0.13597914469158953
+        },
+        "base": {
+          "min": -1.5294783875017792,
+          "max": 1.4768957614325435,
+          "mean": 0.0428246092002333,
+          "std": 0.9149224616184426
+        },
+        "weight": {
+          "min": -1.5086335461161255,
+          "max": 2.0262082487233952,
+          "mean": 0.19663504041341837,
+          "std": 1.1933576308011862
+        },
+        "wobble": {
+          "min": 1.2134831634459473,
+          "max": 2.6628348742392074,
+          "mean": 1.9545693671451427,
+          "std": 0.43325701400491273
+        },
+        "shake": {
+          "min": 0.10582383877403283,
+          "max": 0.3292693416398342,
+          "mean": 0.23126689277834578,
+          "std": 0.06620952457783834
+        },
+        "change": {
+          "min": 0.6407987870838487,
+          "max": 1.3997860020956892,
+          "mean": 1.0163579475797515,
+          "std": 0.24158018380225751
+        },
+        "bow": {
+          "min": -2.6783584367615907,
+          "max": 1.8383391248473615,
+          "mean": -0.9228306311754652,
+          "std": 1.2685419725362128
+        },
+        "sag": {
+          "min": -2.177235734615119,
+          "max": 2.1967910604769325,
+          "mean": 0.2882033186909758,
+          "std": 1.391754974493214
+        }
+      },
+      "closest_profile_pair_standardised_distance": 1.698179334069404,
+      "median_nearest_neighbour_distance": 2.6637201158526755,
+      "identical_parameter_profiles": 0,
+      "ink_rgb_min": [
+        19.0,
+        33.0,
+        42.0
+      ],
+      "ink_rgb_max": [
+        52.0,
+        68.0,
+        155.0
+      ],
+      "ink_rgb_mean": [
+        30.5,
+        46.666666666666664,
+        89.0
+      ]
+    },
+    "sheets_present": 30,
+    "visual_spot_check": "Internal contact sheet (6 profiles x 7 pairs, rep 1, not redistributed): same pair shows consistent glyph structure across profiles with visible slant/weight variation; no blank or obviously mislabelled cells.",
+    "classifier_label_agreement": {
+      "A2_font_printed": {
+        "pen_train_pair_acc": 0.6034285714285714,
+        "pen_validation_pair_acc": 0.721,
+        "pen_test_pair_acc": 0.6732
+      },
+      "B_synth_trained": {
+        "pen_train_pair_acc": 0.8934285714285715,
+        "pen_validation_pair_acc": 0.965,
+        "pen_test_pair_acc": 0.9136
+      }
+    }
+  },
+  "pen_styles_test_evaluation_n2500_SIM26_30_unseen_by_A1_A2_B": {
+    "A1_kaggle_printed_reproduction": {
+      "pair_acc": 0.4704,
+      "n": 2500,
+      "errors": 1324,
+      "main_acc": 0.6128,
+      "modifier_acc": 0.6828,
+      "error_split": {
+        "main_only_wrong": 531,
+        "modifier_only_wrong": 356,
+        "both_wrong": 437
+      },
+      "mean_confidence": 0.7252669930458069,
+      "confidence_correct": 0.7828608155250549,
+      "confidence_wrong": 0.6741111874580383,
+      "ece": 0.25486693247556685,
+      "top_confused": [
+        {
+          "true": "00",
+          "pred": "20",
+          "count": 14
+        },
+        {
+          "true": "23",
+          "pred": "22",
+          "count": 13
+        },
+        {
+          "true": "70",
+          "pred": "20",
+          "count": 13
+        },
+        {
+          "true": "94",
+          "pred": "24",
+          "count": 13
+        },
+        {
+          "true": "76",
+          "pred": "26",
+          "count": 12
+        },
+        {
+          "true": "46",
+          "pred": "26",
+          "count": 10
+        },
+        {
+          "true": "72",
+          "pred": "22",
+          "count": 10
+        },
+        {
+          "true": "80",
+          "pred": "20",
+          "count": 10
+        },
+        {
+          "true": "92",
+          "pred": "22",
+          "count": 10
+        },
+        {
+          "true": "99",
+          "pred": "29",
+          "count": 10
+        },
+        {
+          "true": "02",
+          "pred": "22",
+          "count": 9
+        },
+        {
+          "true": "24",
+          "pred": "22",
+          "count": 9
+        },
+        {
+          "true": "40",
+          "pred": "20",
+          "count": 9
+        },
+        {
+          "true": "90",
+          "pred": "20",
+          "count": 9
+        },
+        {
+          "true": "96",
+          "pred": "26",
+          "count": 9
+        }
+      ],
+      "worst_classes": [
+        {
+          "pair": "96",
+          "acc": 0.04
+        },
+        {
+          "pair": "00",
+          "acc": 0.08
+        },
+        {
+          "pair": "06",
+          "acc": 0.08
+        },
+        {
+          "pair": "05",
+          "acc": 0.12
+        },
+        {
+          "pair": "39",
+          "acc": 0.12
+        },
+        {
+          "pair": "34",
+          "acc": 0.12
+        },
+        {
+          "pair": "08",
+          "acc": 0.12
+        },
+        {
+          "pair": "74",
+          "acc": 0.16
+        },
+        {
+          "pair": "07",
+          "acc": 0.2
+        },
+        {
+          "pair": "78",
+          "acc": 0.2
+        }
+      ],
+      "per_class_acc": {
+        "00": 0.08,
+        "01": 0.56,
+        "02": 0.44,
+        "03": 0.44,
+        "04": 0.48,
+        "05": 0.12,
+        "06": 0.08,
+        "07": 0.2,
+        "08": 0.12,
+        "09": 0.56,
+        "10": 0.68,
+        "11": 0.72,
+        "12": 0.56,
+        "13": 0.64,
+        "14": 0.56,
+        "15": 0.36,
+        "16": 0.44,
+        "17": 0.48,
+        "18": 0.52,
+        "19": 0.72,
+        "20": 0.84,
+        "21": 0.68,
+        "22": 0.96,
+        "23": 0.48,
+        "24": 0.6,
+        "25": 0.44,
+        "26": 0.36,
+        "27": 0.52,
+        "28": 0.52,
+        "29": 0.8,
+        "30": 0.4,
+        "31": 0.72,
+        "32": 0.48,
+        "33": 0.6,
+        "34": 0.12,
+        "35": 0.32,
+        "36": 0.24,
+        "37": 0.4,
+        "38": 0.48,
+        "39": 0.12,
+        "40": 0.4,
+        "41": 0.76,
+        "42": 0.36,
+        "43": 0.6,
+        "44": 0.2,
+        "45": 0.32,
+        "46": 0.48,
+        "47": 0.4,
+        "48": 0.6,
+        "49": 0.52,
+        "50": 0.76,
+        "51": 0.76,
+        "52": 0.52,
+        "53": 0.64,
+        "54": 0.52,
+        "55": 0.68,
+        "56": 0.72,
+        "57": 0.56,
+        "58": 0.44,
+        "59": 0.76,
+        "60": 0.44,
+        "61": 0.52,
+        "62": 0.36,
+        "63": 0.6,
+        "64": 0.56,
+        "65": 0.44,
+        "66": 0.32,
+        "67": 0.4,
+        "68": 0.48,
+        "69": 0.56,
+        "70": 0.36,
+        "71": 0.64,
+        "72": 0.44,
+        "73": 0.52,
+        "74": 0.16,
+        "75": 0.24,
+        "76": 0.28,
+        "77": 0.36,
+        "78": 0.2,
+        "79": 0.28,
+        "80": 0.52,
+        "81": 0.92,
+        "82": 0.64,
+        "83": 0.48,
+        "84": 0.24,
+        "85": 0.52,
+        "86": 0.56,
+        "87": 0.52,
+        "88": 0.52,
+        "89": 0.76,
+        "90": 0.4,
+        "91": 0.56,
+        "92": 0.4,
+        "93": 0.32,
+        "94": 0.36,
+        "95": 0.32,
+        "96": 0.04,
+        "97": 0.28,
+        "98": 0.44,
+        "99": 0.24
+      },
+      "profile_wise_pair_acc": {
+        "SIM26": 0.09,
+        "SIM27": 0.708,
+        "SIM28": 0.778,
+        "SIM29": 0.552,
+        "SIM30": 0.224
+      },
+      "profile_n": {
+        "SIM26": 500,
+        "SIM27": 500,
+        "SIM28": 500,
+        "SIM29": 500,
+        "SIM30": 500
+      }
+    },
+    "A2_font_printed": {
+      "pair_acc": 0.6732,
+      "n": 2500,
+      "errors": 817,
+      "main_acc": 0.77,
+      "modifier_acc": 0.8252,
+      "error_split": {
+        "main_only_wrong": 380,
+        "modifier_only_wrong": 242,
+        "both_wrong": 195
+      },
+      "mean_confidence": 0.9467963576316833,
+      "confidence_correct": 0.973455011844635,
+      "confidence_wrong": 0.891880214214325,
+      "ece": 0.27359637792110436,
+      "top_confused": [
+        {
+          "true": "86",
+          "pred": "26",
+          "count": 9
+        },
+        {
+          "true": "91",
+          "pred": "90",
+          "count": 9
+        },
+        {
+          "true": "17",
+          "pred": "27",
+          "count": 8
+        },
+        {
+          "true": "47",
+          "pred": "27",
+          "count": 8
+        },
+        {
+          "true": "81",
+          "pred": "80",
+          "count": 8
+        },
+        {
+          "true": "21",
+          "pred": "20",
+          "count": 7
+        },
+        {
+          "true": "30",
+          "pred": "20",
+          "count": 7
+        },
+        {
+          "true": "38",
+          "pred": "28",
+          "count": 7
+        },
+        {
+          "true": "67",
+          "pred": "27",
+          "count": 7
+        },
+        {
+          "true": "77",
+          "pred": "27",
+          "count": 7
+        },
+        {
+          "true": "00",
+          "pred": "90",
+          "count": 6
+        },
+        {
+          "true": "05",
+          "pred": "95",
+          "count": 6
+        },
+        {
+          "true": "07",
+          "pred": "27",
+          "count": 6
+        },
+        {
+          "true": "18",
+          "pred": "28",
+          "count": 6
+        },
+        {
+          "true": "36",
+          "pred": "26",
+          "count": 6
+        }
+      ],
+      "worst_classes": [
+        {
+          "pair": "36",
+          "acc": 0.44
+        },
+        {
+          "pair": "67",
+          "acc": 0.44
+        },
+        {
+          "pair": "66",
+          "acc": 0.48
+        },
+        {
+          "pair": "86",
+          "acc": 0.48
+        },
+        {
+          "pair": "45",
+          "acc": 0.52
+        },
+        {
+          "pair": "06",
+          "acc": 0.52
+        },
+        {
+          "pair": "46",
+          "acc": 0.52
+        },
+        {
+          "pair": "07",
+          "acc": 0.52
+        },
+        {
+          "pair": "38",
+          "acc": 0.56
+        },
+        {
+          "pair": "30",
+          "acc": 0.56
+        }
+      ],
+      "per_class_acc": {
+        "00": 0.6,
+        "01": 0.68,
+        "02": 0.6,
+        "03": 0.68,
+        "04": 0.56,
+        "05": 0.6,
+        "06": 0.52,
+        "07": 0.52,
+        "08": 0.56,
+        "09": 0.56,
+        "10": 0.76,
+        "11": 0.76,
+        "12": 0.8,
+        "13": 0.8,
+        "14": 0.68,
+        "15": 0.6,
+        "16": 0.72,
+        "17": 0.6,
+        "18": 0.76,
+        "19": 0.76,
+        "20": 0.92,
+        "21": 0.56,
+        "22": 0.88,
+        "23": 0.96,
+        "24": 0.56,
+        "25": 0.76,
+        "26": 0.76,
+        "27": 0.88,
+        "28": 0.84,
+        "29": 0.64,
+        "30": 0.56,
+        "31": 0.76,
+        "32": 0.72,
+        "33": 0.76,
+        "34": 0.6,
+        "35": 0.6,
+        "36": 0.44,
+        "37": 0.6,
+        "38": 0.56,
+        "39": 0.64,
+        "40": 0.64,
+        "41": 0.8,
+        "42": 0.64,
+        "43": 0.68,
+        "44": 0.68,
+        "45": 0.52,
+        "46": 0.52,
+        "47": 0.6,
+        "48": 0.68,
+        "49": 0.6,
+        "50": 0.68,
+        "51": 0.76,
+        "52": 0.72,
+        "53": 0.72,
+        "54": 0.72,
+        "55": 0.72,
+        "56": 0.56,
+        "57": 0.6,
+        "58": 0.68,
+        "59": 0.68,
+        "60": 0.76,
+        "61": 0.6,
+        "62": 0.64,
+        "63": 0.68,
+        "64": 0.64,
+        "65": 0.56,
+        "66": 0.48,
+        "67": 0.44,
+        "68": 0.56,
+        "69": 0.64,
+        "70": 0.88,
+        "71": 0.8,
+        "72": 0.64,
+        "73": 0.8,
+        "74": 0.56,
+        "75": 0.8,
+        "76": 0.6,
+        "77": 0.68,
+        "78": 0.72,
+        "79": 0.64,
+        "80": 0.68,
+        "81": 0.56,
+        "82": 0.72,
+        "83": 0.68,
+        "84": 0.64,
+        "85": 0.72,
+        "86": 0.48,
+        "87": 0.68,
+        "88": 0.64,
+        "89": 0.6,
+        "90": 0.72,
+        "91": 0.64,
+        "92": 0.76,
+        "93": 0.96,
+        "94": 0.56,
+        "95": 0.84,
+        "96": 0.76,
+        "97": 0.76,
+        "98": 0.84,
+        "99": 0.64
+      },
+      "profile_wise_pair_acc": {
+        "SIM26": 0.176,
+        "SIM27": 0.964,
+        "SIM28": 0.968,
+        "SIM29": 0.726,
+        "SIM30": 0.532
+      },
+      "profile_n": {
+        "SIM26": 500,
+        "SIM27": 500,
+        "SIM28": 500,
+        "SIM29": 500,
+        "SIM30": 500
+      }
+    },
+    "B_synth_trained": {
+      "pair_acc": 0.9136,
+      "n": 2500,
+      "errors": 216,
+      "main_acc": 0.9692,
+      "modifier_acc": 0.9332,
+      "error_split": {
+        "main_only_wrong": 49,
+        "modifier_only_wrong": 139,
+        "both_wrong": 28
+      },
+      "mean_confidence": 0.9725779294967651,
+      "confidence_correct": 0.9849028587341309,
+      "confidence_wrong": 0.8422532081604004,
+      "ece": 0.0593808198332787,
+      "top_confused": [
+        {
+          "true": "21",
+          "pred": "20",
+          "count": 4
+        },
+        {
+          "true": "43",
+          "pred": "48",
+          "count": 4
+        },
+        {
+          "true": "53",
+          "pred": "55",
+          "count": 4
+        },
+        {
+          "true": "63",
+          "pred": "05",
+          "count": 4
+        },
+        {
+          "true": "65",
+          "pred": "05",
+          "count": 4
+        },
+        {
+          "true": "79",
+          "pred": "78",
+          "count": 4
+        },
+        {
+          "true": "02",
+          "pred": "05",
+          "count": 3
+        },
+        {
+          "true": "14",
+          "pred": "12",
+          "count": 3
+        },
+        {
+          "true": "16",
+          "pred": "15",
+          "count": 3
+        },
+        {
+          "true": "18",
+          "pred": "28",
+          "count": 3
+        },
+        {
+          "true": "44",
+          "pred": "45",
+          "count": 3
+        },
+        {
+          "true": "45",
+          "pred": "48",
+          "count": 3
+        },
+        {
+          "true": "49",
+          "pred": "48",
+          "count": 3
+        },
+        {
+          "true": "51",
+          "pred": "50",
+          "count": 3
+        },
+        {
+          "true": "59",
+          "pred": "56",
+          "count": 3
+        }
+      ],
+      "worst_classes": [
+        {
+          "pair": "99",
+          "acc": 0.72
+        },
+        {
+          "pair": "52",
+          "acc": 0.76
+        },
+        {
+          "pair": "61",
+          "acc": 0.76
+        },
+        {
+          "pair": "02",
+          "acc": 0.8
+        },
+        {
+          "pair": "59",
+          "acc": 0.8
+        },
+        {
+          "pair": "43",
+          "acc": 0.8
+        },
+        {
+          "pair": "21",
+          "acc": 0.8
+        },
+        {
+          "pair": "14",
+          "acc": 0.8
+        },
+        {
+          "pair": "63",
+          "acc": 0.8
+        },
+        {
+          "pair": "62",
+          "acc": 0.8
+        }
+      ],
+      "per_class_acc": {
+        "00": 0.96,
+        "01": 0.84,
+        "02": 0.8,
+        "03": 0.88,
+        "04": 0.92,
+        "05": 1.0,
+        "06": 0.92,
+        "07": 1.0,
+        "08": 0.96,
+        "09": 0.92,
+        "10": 1.0,
+        "11": 0.88,
+        "12": 0.92,
+        "13": 0.96,
+        "14": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.88,
+        "19": 0.88,
+        "20": 1.0,
+        "21": 0.8,
+        "22": 0.96,
+        "23": 1.0,
+        "24": 1.0,
+        "25": 1.0,
+        "26": 1.0,
+        "27": 1.0,
+        "28": 1.0,
+        "29": 0.92,
+        "30": 0.96,
+        "31": 1.0,
+        "32": 0.88,
+        "33": 0.92,
+        "34": 0.96,
+        "35": 0.96,
+        "36": 0.84,
+        "37": 1.0,
+        "38": 0.96,
+        "39": 0.84,
+        "40": 0.88,
+        "41": 0.84,
+        "42": 0.92,
+        "43": 0.8,
+        "44": 0.88,
+        "45": 0.88,
+        "46": 0.84,
+        "47": 1.0,
+        "48": 1.0,
+        "49": 0.84,
+        "50": 1.0,
+        "51": 0.8,
+        "52": 0.76,
+        "53": 0.8,
+        "54": 1.0,
+        "55": 0.88,
+        "56": 0.96,
+        "57": 0.96,
+        "58": 0.96,
+        "59": 0.8,
+        "60": 0.92,
+        "61": 0.76,
+        "62": 0.8,
+        "63": 0.8,
+        "64": 0.84,
+        "65": 0.84,
+        "66": 0.96,
+        "67": 0.96,
+        "68": 0.96,
+        "69": 0.8,
+        "70": 0.96,
+        "71": 0.92,
+        "72": 0.84,
+        "73": 1.0,
+        "74": 1.0,
+        "75": 0.96,
+        "76": 0.88,
+        "77": 1.0,
+        "78": 0.88,
+        "79": 0.8,
+        "80": 1.0,
+        "81": 0.88,
+        "82": 0.84,
+        "83": 0.84,
+        "84": 0.96,
+        "85": 1.0,
+        "86": 0.92,
+        "87": 0.96,
+        "88": 0.96,
+        "89": 0.88,
+        "90": 1.0,
+        "91": 0.96,
+        "92": 0.92,
+        "93": 0.92,
+        "94": 0.92,
+        "95": 0.96,
+        "96": 0.92,
+        "97": 0.92,
+        "98": 0.88,
+        "99": 0.72
+      },
+      "profile_wise_pair_acc": {
+        "SIM26": 0.618,
+        "SIM27": 1.0,
+        "SIM28": 1.0,
+        "SIM29": 0.998,
+        "SIM30": 0.952
+      },
+      "profile_n": {
+        "SIM26": 500,
+        "SIM27": 500,
+        "SIM28": 500,
+        "SIM29": 500,
+        "SIM30": 500
+      }
+    },
+    "B2_penstyles_trained": {
+      "pair_acc": 0.9784,
+      "n": 2500,
+      "errors": 54,
+      "main_acc": 0.9988,
+      "modifier_acc": 0.9796,
+      "error_split": {
+        "main_only_wrong": 3,
+        "modifier_only_wrong": 51,
+        "both_wrong": 0
+      },
+      "mean_confidence": 0.9891113042831421,
+      "confidence_correct": 0.992312490940094,
+      "confidence_wrong": 0.8441044092178345,
+      "ece": 0.010711264371871927,
+      "top_confused": [
+        {
+          "true": "25",
+          "pred": "26",
+          "count": 4
+        },
+        {
+          "true": "75",
+          "pred": "76",
+          "count": 4
+        },
+        {
+          "true": "15",
+          "pred": "16",
+          "count": 3
+        },
+        {
+          "true": "35",
+          "pred": "36",
+          "count": 3
+        },
+        {
+          "true": "95",
+          "pred": "96",
+          "count": 3
+        },
+        {
+          "true": "05",
+          "pred": "06",
+          "count": 2
+        },
+        {
+          "true": "07",
+          "pred": "09",
+          "count": 2
+        },
+        {
+          "true": "52",
+          "pred": "59",
+          "count": 2
+        },
+        {
+          "true": "85",
+          "pred": "86",
+          "count": 2
+        },
+        {
+          "true": "97",
+          "pred": "96",
+          "count": 2
+        },
+        {
+          "true": "99",
+          "pred": "96",
+          "count": 2
+        },
+        {
+          "true": "04",
+          "pred": "06",
+          "count": 1
+        },
+        {
+          "true": "07",
+          "pred": "97",
+          "count": 1
+        },
+        {
+          "true": "12",
+          "pred": "19",
+          "count": 1
+        },
+        {
+          "true": "16",
+          "pred": "18",
+          "count": 1
+        }
+      ],
+      "worst_classes": [
+        {
+          "pair": "25",
+          "acc": 0.84
+        },
+        {
+          "pair": "75",
+          "acc": 0.84
+        },
+        {
+          "pair": "15",
+          "acc": 0.88
+        },
+        {
+          "pair": "07",
+          "acc": 0.88
+        },
+        {
+          "pair": "95",
+          "acc": 0.88
+        },
+        {
+          "pair": "35",
+          "acc": 0.88
+        },
+        {
+          "pair": "51",
+          "acc": 0.92
+        },
+        {
+          "pair": "52",
+          "acc": 0.92
+        },
+        {
+          "pair": "97",
+          "acc": 0.92
+        },
+        {
+          "pair": "85",
+          "acc": 0.92
+        }
+      ],
+      "per_class_acc": {
+        "00": 1.0,
+        "01": 1.0,
+        "02": 1.0,
+        "03": 1.0,
+        "04": 0.96,
+        "05": 0.92,
+        "06": 1.0,
+        "07": 0.88,
+        "08": 1.0,
+        "09": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 0.96,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 0.88,
+        "16": 0.96,
+        "17": 1.0,
+        "18": 1.0,
+        "19": 1.0,
+        "20": 1.0,
+        "21": 1.0,
+        "22": 1.0,
+        "23": 1.0,
+        "24": 0.96,
+        "25": 0.84,
+        "26": 1.0,
+        "27": 0.96,
+        "28": 1.0,
+        "29": 1.0,
+        "30": 1.0,
+        "31": 1.0,
+        "32": 0.96,
+        "33": 1.0,
+        "34": 1.0,
+        "35": 0.88,
+        "36": 1.0,
+        "37": 0.96,
+        "38": 1.0,
+        "39": 1.0,
+        "40": 0.96,
+        "41": 1.0,
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0,
+        "45": 1.0,
+        "46": 0.96,
+        "47": 0.96,
+        "48": 1.0,
+        "49": 1.0,
+        "50": 1.0,
+        "51": 0.92,
+        "52": 0.92,
+        "53": 0.96,
+        "54": 1.0,
+        "55": 0.96,
+        "56": 1.0,
+        "57": 0.96,
+        "58": 1.0,
+        "59": 0.96,
+        "60": 1.0,
+        "61": 1.0,
+        "62": 0.92,
+        "63": 1.0,
+        "64": 1.0,
+        "65": 1.0,
+        "66": 1.0,
+        "67": 1.0,
+        "68": 1.0,
+        "69": 0.96,
+        "70": 1.0,
+        "71": 1.0,
+        "72": 0.96,
+        "73": 1.0,
+        "74": 1.0,
+        "75": 0.84,
+        "76": 1.0,
+        "77": 0.96,
+        "78": 1.0,
+        "79": 1.0,
+        "80": 1.0,
+        "81": 1.0,
+        "82": 0.96,
+        "83": 0.96,
+        "84": 1.0,
+        "85": 0.92,
+        "86": 1.0,
+        "87": 0.96,
+        "88": 1.0,
+        "89": 1.0,
+        "90": 1.0,
+        "91": 1.0,
+        "92": 1.0,
+        "93": 1.0,
+        "94": 1.0,
+        "95": 0.88,
+        "96": 1.0,
+        "97": 0.92,
+        "98": 1.0,
+        "99": 0.92
+      },
+      "profile_wise_pair_acc": {
+        "SIM26": 0.978,
+        "SIM27": 0.996,
+        "SIM28": 0.998,
+        "SIM29": 0.93,
+        "SIM30": 0.99
+      },
+      "profile_n": {
+        "SIM26": 500,
+        "SIM27": 500,
+        "SIM28": 500,
+        "SIM29": 500,
+        "SIM30": 500
+      }
+    },
+    "B3_combined_synth_trained": {
+      "pair_acc": 0.994,
+      "n": 2500,
+      "errors": 15,
+      "main_acc": 0.9996,
+      "modifier_acc": 0.9944,
+      "error_split": {
+        "main_only_wrong": 1,
+        "modifier_only_wrong": 14,
+        "both_wrong": 0
+      },
+      "modifier_5_to_6": 1,
+      "modifier_6_to_5": 1,
+      "modifier_5_n": 250,
+      "modifier_6_n": 250,
+      "ece": 0.0022426162242889266,
+      "top_confused": [
+        {
+          "true": "07",
+          "pred": "97",
+          "count": 1
+        },
+        {
+          "true": "12",
+          "pred": "19",
+          "count": 1
+        },
+        {
+          "true": "16",
+          "pred": "18",
+          "count": 1
+        },
+        {
+          "true": "32",
+          "pred": "37",
+          "count": 1
+        },
+        {
+          "true": "46",
+          "pred": "45",
+          "count": 1
+        },
+        {
+          "true": "49",
+          "pred": "42",
+          "count": 1
+        },
+        {
+          "true": "51",
+          "pred": "50",
+          "count": 1
+        },
+        {
+          "true": "51",
+          "pred": "54",
+          "count": 1
+        },
+        {
+          "true": "52",
+          "pred": "59",
+          "count": 1
+        },
+        {
+          "true": "59",
+          "pred": "56",
+          "count": 1
+        }
+      ],
+      "profile_wise_pair_acc": {
+        "SIM26": 0.98,
+        "SIM27": 0.998,
+        "SIM28": 1.0,
+        "SIM29": 0.998,
+        "SIM30": 0.994
+      }
+    }
+  },
+  "b2_training": {
+    "recipe": "Fine-tune clone of A2 font-printed weights, Adam 3e-4, batch 128, max 14 epochs, EarlyStopping val_loss patience 5 restore_best_weights (exact Model B recipe); train SIM01-SIM21 (10,500), validation SIM22-SIM25 (2,000) for model selection, test SIM26-SIM30 (2,500).",
+    "epochs_run": 14,
+    "final_val_loss": 0.013922757469117641,
+    "best_val_loss": 0.013109507970511913,
+    "weights": "models/gole_q3_b2_penstyles.keras"
+  },
+  "cross_dataset_evaluation": {
+    "A1_kaggle_printed_reproduction": {
+      "syn026_030_test": {
+        "pair_acc": 0.4968,
+        "n": 2500,
+        "errors": 1258,
+        "main_acc": 0.6188,
+        "modifier_acc": 0.7084,
+        "error_split": {
+          "main_only_wrong": 529,
+          "modifier_only_wrong": 305,
+          "both_wrong": 424
+        },
+        "mean_confidence": 0.6480309367179871,
+        "confidence_correct": 0.750615119934082,
+        "confidence_wrong": 0.5467514991760254,
+        "ece": 0.18004772948026657,
+        "top_confused": [
+          {
+            "true": "41",
+            "pred": "11",
+            "count": 15
+          },
+          {
+            "true": "71",
+            "pred": "11",
+            "count": 15
+          },
+          {
+            "true": "26",
+            "pred": "29",
+            "count": 14
+          },
+          {
+            "true": "28",
+            "pred": "29",
+            "count": 13
+          },
+          {
+            "true": "44",
+            "pred": "19",
+            "count": 12
+          },
+          {
+            "true": "51",
+            "pred": "11",
+            "count": 12
+          },
+          {
+            "true": "79",
+            "pred": "19",
+            "count": 11
+          },
+          {
+            "true": "61",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "97",
+            "pred": "27",
+            "count": 10
+          },
+          {
+            "true": "00",
+            "pred": "20",
+            "count": 9
+          },
+          {
+            "true": "23",
+            "pred": "22",
+            "count": 9
+          },
+          {
+            "true": "25",
+            "pred": "22",
+            "count": 9
+          },
+          {
+            "true": "47",
+            "pred": "17",
+            "count": 9
+          },
+          {
+            "true": "67",
+            "pred": "17",
+            "count": 9
+          },
+          {
+            "true": "74",
+            "pred": "14",
+            "count": 9
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "44",
+            "acc": 0.0
+          },
+          {
+            "pair": "05",
+            "acc": 0.16
+          },
+          {
+            "pair": "00",
+            "acc": 0.2
+          },
+          {
+            "pair": "74",
+            "acc": 0.2
+          },
+          {
+            "pair": "93",
+            "acc": 0.2
+          },
+          {
+            "pair": "70",
+            "acc": 0.24
+          },
+          {
+            "pair": "34",
+            "acc": 0.24
+          },
+          {
+            "pair": "06",
+            "acc": 0.28
+          },
+          {
+            "pair": "64",
+            "acc": 0.28
+          },
+          {
+            "pair": "54",
+            "acc": 0.28
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.2,
+          "01": 0.52,
+          "02": 0.56,
+          "03": 0.32,
+          "04": 0.6,
+          "05": 0.16,
+          "06": 0.28,
+          "07": 0.52,
+          "08": 0.32,
+          "09": 0.72,
+          "10": 0.64,
+          "11": 0.84,
+          "12": 0.64,
+          "13": 0.64,
+          "14": 0.68,
+          "15": 0.36,
+          "16": 0.48,
+          "17": 0.76,
+          "18": 0.68,
+          "19": 0.88,
+          "20": 0.72,
+          "21": 0.76,
+          "22": 0.84,
+          "23": 0.48,
+          "24": 0.52,
+          "25": 0.52,
+          "26": 0.32,
+          "27": 0.72,
+          "28": 0.28,
+          "29": 0.96,
+          "30": 0.64,
+          "31": 0.48,
+          "32": 0.6,
+          "33": 0.44,
+          "34": 0.24,
+          "35": 0.44,
+          "36": 0.44,
+          "37": 0.68,
+          "38": 0.8,
+          "39": 0.48,
+          "40": 0.36,
+          "41": 0.4,
+          "42": 0.4,
+          "43": 0.48,
+          "44": 0.0,
+          "45": 0.4,
+          "46": 0.56,
+          "47": 0.4,
+          "48": 0.48,
+          "49": 0.56,
+          "50": 0.68,
+          "51": 0.52,
+          "52": 0.52,
+          "53": 0.68,
+          "54": 0.28,
+          "55": 0.6,
+          "56": 0.44,
+          "57": 0.64,
+          "58": 0.6,
+          "59": 0.64,
+          "60": 0.44,
+          "61": 0.4,
+          "62": 0.4,
+          "63": 0.52,
+          "64": 0.28,
+          "65": 0.4,
+          "66": 0.4,
+          "67": 0.36,
+          "68": 0.6,
+          "69": 0.6,
+          "70": 0.24,
+          "71": 0.32,
+          "72": 0.6,
+          "73": 0.56,
+          "74": 0.2,
+          "75": 0.32,
+          "76": 0.44,
+          "77": 0.4,
+          "78": 0.4,
+          "79": 0.4,
+          "80": 0.56,
+          "81": 0.72,
+          "82": 0.56,
+          "83": 0.44,
+          "84": 0.36,
+          "85": 0.48,
+          "86": 0.56,
+          "87": 0.72,
+          "88": 0.48,
+          "89": 0.72,
+          "90": 0.36,
+          "91": 0.32,
+          "92": 0.52,
+          "93": 0.2,
+          "94": 0.6,
+          "95": 0.36,
+          "96": 0.28,
+          "97": 0.28,
+          "98": 0.48,
+          "99": 0.6
+        },
+        "profile_wise_pair_acc": {
+          "SYN026": 0.774,
+          "SYN027": 0.046,
+          "SYN028": 0.432,
+          "SYN029": 0.932,
+          "SYN030": 0.3
+        },
+        "profile_n": {
+          "SYN026": 500,
+          "SYN027": 500,
+          "SYN028": 500,
+          "SYN029": 500,
+          "SYN030": 500
+        }
+      },
+      "syn031_035_unseen": {
+        "pair_acc": 0.598,
+        "n": 2500,
+        "errors": 1005,
+        "main_acc": 0.6568,
+        "modifier_acc": 0.7092,
+        "error_split": {
+          "main_only_wrong": 278,
+          "modifier_only_wrong": 147,
+          "both_wrong": 580
+        },
+        "mean_confidence": 0.7902302742004395,
+        "confidence_correct": 0.9396751523017883,
+        "confidence_wrong": 0.5679216384887695,
+        "ece": 0.2173377648472786,
+        "top_confused": [
+          {
+            "true": "01",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "28",
+            "pred": "29",
+            "count": 10
+          },
+          {
+            "true": "41",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "51",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "61",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "71",
+            "pred": "11",
+            "count": 10
+          },
+          {
+            "true": "25",
+            "pred": "29",
+            "count": 9
+          },
+          {
+            "true": "26",
+            "pred": "29",
+            "count": 9
+          },
+          {
+            "true": "31",
+            "pred": "11",
+            "count": 9
+          },
+          {
+            "true": "59",
+            "pred": "19",
+            "count": 9
+          },
+          {
+            "true": "79",
+            "pred": "19",
+            "count": 9
+          },
+          {
+            "true": "81",
+            "pred": "11",
+            "count": 9
+          },
+          {
+            "true": "91",
+            "pred": "11",
+            "count": 9
+          },
+          {
+            "true": "21",
+            "pred": "11",
+            "count": 8
+          },
+          {
+            "true": "69",
+            "pred": "19",
+            "count": 8
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "44",
+            "acc": 0.4
+          },
+          {
+            "pair": "96",
+            "acc": 0.44
+          },
+          {
+            "pair": "36",
+            "acc": 0.48
+          },
+          {
+            "pair": "05",
+            "acc": 0.48
+          },
+          {
+            "pair": "75",
+            "acc": 0.48
+          },
+          {
+            "pair": "89",
+            "acc": 0.52
+          },
+          {
+            "pair": "07",
+            "acc": 0.52
+          },
+          {
+            "pair": "00",
+            "acc": 0.52
+          },
+          {
+            "pair": "91",
+            "acc": 0.52
+          },
+          {
+            "pair": "97",
+            "acc": 0.52
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.52,
+          "01": 0.56,
+          "02": 0.6,
+          "03": 0.6,
+          "04": 0.6,
+          "05": 0.48,
+          "06": 0.56,
+          "07": 0.52,
+          "08": 0.6,
+          "09": 0.64,
+          "10": 0.6,
+          "11": 0.96,
+          "12": 0.6,
+          "13": 0.6,
+          "14": 0.6,
+          "15": 0.56,
+          "16": 0.6,
+          "17": 0.76,
+          "18": 0.6,
+          "19": 0.96,
+          "20": 0.72,
+          "21": 0.64,
+          "22": 0.8,
+          "23": 0.6,
+          "24": 0.56,
+          "25": 0.6,
+          "26": 0.6,
+          "27": 0.76,
+          "28": 0.6,
+          "29": 0.8,
+          "30": 0.56,
+          "31": 0.6,
+          "32": 0.6,
+          "33": 0.6,
+          "34": 0.56,
+          "35": 0.6,
+          "36": 0.48,
+          "37": 0.6,
+          "38": 0.56,
+          "39": 0.56,
+          "40": 0.6,
+          "41": 0.6,
+          "42": 0.56,
+          "43": 0.6,
+          "44": 0.4,
+          "45": 0.56,
+          "46": 0.6,
+          "47": 0.6,
+          "48": 0.6,
+          "49": 0.56,
+          "50": 0.6,
+          "51": 0.6,
+          "52": 0.6,
+          "53": 0.6,
+          "54": 0.6,
+          "55": 0.6,
+          "56": 0.6,
+          "57": 0.6,
+          "58": 0.6,
+          "59": 0.6,
+          "60": 0.6,
+          "61": 0.56,
+          "62": 0.6,
+          "63": 0.6,
+          "64": 0.6,
+          "65": 0.6,
+          "66": 0.6,
+          "67": 0.6,
+          "68": 0.6,
+          "69": 0.6,
+          "70": 0.6,
+          "71": 0.6,
+          "72": 0.6,
+          "73": 0.6,
+          "74": 0.56,
+          "75": 0.48,
+          "76": 0.6,
+          "77": 0.6,
+          "78": 0.6,
+          "79": 0.6,
+          "80": 0.6,
+          "81": 0.6,
+          "82": 0.6,
+          "83": 0.6,
+          "84": 0.6,
+          "85": 0.6,
+          "86": 0.56,
+          "87": 0.56,
+          "88": 0.6,
+          "89": 0.52,
+          "90": 0.6,
+          "91": 0.52,
+          "92": 0.56,
+          "93": 0.56,
+          "94": 0.6,
+          "95": 0.56,
+          "96": 0.44,
+          "97": 0.52,
+          "98": 0.6,
+          "99": 0.6
+        },
+        "profile_wise_pair_acc": {
+          "SYN031": 0.994,
+          "SYN032": 0.04,
+          "SYN033": 0.934,
+          "SYN034": 0.976,
+          "SYN035": 0.046
+        },
+        "profile_n": {
+          "SYN031": 500,
+          "SYN032": 500,
+          "SYN033": 500,
+          "SYN034": 500,
+          "SYN035": 500
+        }
+      }
+    },
+    "A2_font_printed": {
+      "syn026_030_test": {
+        "pair_acc": 0.88,
+        "n": 2500,
+        "errors": 300,
+        "main_acc": 0.9296,
+        "modifier_acc": 0.9408,
+        "error_split": {
+          "main_only_wrong": 152,
+          "modifier_only_wrong": 124,
+          "both_wrong": 24
+        },
+        "mean_confidence": 0.9608908891677856,
+        "confidence_correct": 0.9793106317520142,
+        "confidence_wrong": 0.8258142471313477,
+        "ece": 0.08089096285104752,
+        "top_confused": [
+          {
+            "true": "61",
+            "pred": "01",
+            "count": 5
+          },
+          {
+            "true": "91",
+            "pred": "01",
+            "count": 5
+          },
+          {
+            "true": "15",
+            "pred": "16",
+            "count": 4
+          },
+          {
+            "true": "24",
+            "pred": "21",
+            "count": 4
+          },
+          {
+            "true": "36",
+            "pred": "30",
+            "count": 4
+          },
+          {
+            "true": "48",
+            "pred": "68",
+            "count": 4
+          },
+          {
+            "true": "60",
+            "pred": "00",
+            "count": 4
+          },
+          {
+            "true": "66",
+            "pred": "06",
+            "count": 4
+          },
+          {
+            "true": "95",
+            "pred": "90",
+            "count": 4
+          },
+          {
+            "true": "05",
+            "pred": "00",
+            "count": 3
+          },
+          {
+            "true": "06",
+            "pred": "00",
+            "count": 3
+          },
+          {
+            "true": "08",
+            "pred": "00",
+            "count": 3
+          },
+          {
+            "true": "28",
+            "pred": "20",
+            "count": 3
+          },
+          {
+            "true": "34",
+            "pred": "31",
+            "count": 3
+          },
+          {
+            "true": "35",
+            "pred": "30",
+            "count": 3
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "24",
+            "acc": 0.68
+          },
+          {
+            "pair": "29",
+            "acc": 0.76
+          },
+          {
+            "pair": "68",
+            "acc": 0.76
+          },
+          {
+            "pair": "05",
+            "acc": 0.8
+          },
+          {
+            "pair": "40",
+            "acc": 0.8
+          },
+          {
+            "pair": "47",
+            "acc": 0.8
+          },
+          {
+            "pair": "34",
+            "acc": 0.8
+          },
+          {
+            "pair": "20",
+            "acc": 0.8
+          },
+          {
+            "pair": "48",
+            "acc": 0.8
+          },
+          {
+            "pair": "61",
+            "acc": 0.8
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.88,
+          "01": 0.92,
+          "02": 0.92,
+          "03": 0.96,
+          "04": 0.92,
+          "05": 0.8,
+          "06": 0.88,
+          "07": 0.88,
+          "08": 0.84,
+          "09": 0.84,
+          "10": 0.96,
+          "11": 1.0,
+          "12": 0.88,
+          "13": 0.96,
+          "14": 0.96,
+          "15": 0.84,
+          "16": 0.96,
+          "17": 0.96,
+          "18": 0.96,
+          "19": 0.92,
+          "20": 0.8,
+          "21": 1.0,
+          "22": 0.88,
+          "23": 0.92,
+          "24": 0.68,
+          "25": 0.84,
+          "26": 0.88,
+          "27": 0.92,
+          "28": 0.84,
+          "29": 0.76,
+          "30": 0.92,
+          "31": 1.0,
+          "32": 0.92,
+          "33": 0.96,
+          "34": 0.8,
+          "35": 0.8,
+          "36": 0.84,
+          "37": 1.0,
+          "38": 0.92,
+          "39": 0.84,
+          "40": 0.8,
+          "41": 0.88,
+          "42": 0.88,
+          "43": 0.84,
+          "44": 0.84,
+          "45": 0.84,
+          "46": 0.8,
+          "47": 0.8,
+          "48": 0.8,
+          "49": 0.84,
+          "50": 0.96,
+          "51": 0.92,
+          "52": 0.92,
+          "53": 0.88,
+          "54": 0.88,
+          "55": 0.84,
+          "56": 0.88,
+          "57": 0.92,
+          "58": 0.84,
+          "59": 0.84,
+          "60": 0.84,
+          "61": 0.8,
+          "62": 0.8,
+          "63": 0.8,
+          "64": 0.88,
+          "65": 0.8,
+          "66": 0.84,
+          "67": 0.88,
+          "68": 0.76,
+          "69": 0.84,
+          "70": 0.8,
+          "71": 1.0,
+          "72": 1.0,
+          "73": 0.92,
+          "74": 0.92,
+          "75": 0.8,
+          "76": 0.84,
+          "77": 0.88,
+          "78": 0.92,
+          "79": 0.96,
+          "80": 0.92,
+          "81": 1.0,
+          "82": 0.92,
+          "83": 0.96,
+          "84": 0.88,
+          "85": 0.92,
+          "86": 0.84,
+          "87": 0.92,
+          "88": 0.88,
+          "89": 0.88,
+          "90": 0.84,
+          "91": 0.8,
+          "92": 0.96,
+          "93": 0.84,
+          "94": 0.84,
+          "95": 0.8,
+          "96": 0.84,
+          "97": 0.96,
+          "98": 0.88,
+          "99": 0.88
+        },
+        "profile_wise_pair_acc": {
+          "SYN026": 1.0,
+          "SYN027": 0.61,
+          "SYN028": 0.994,
+          "SYN029": 0.946,
+          "SYN030": 0.85
+        },
+        "profile_n": {
+          "SYN026": 500,
+          "SYN027": 500,
+          "SYN028": 500,
+          "SYN029": 500,
+          "SYN030": 500
+        }
+      },
+      "syn031_035_unseen": {
+        "pair_acc": 0.848,
+        "n": 2500,
+        "errors": 380,
+        "main_acc": 0.8836,
+        "modifier_acc": 0.9508,
+        "error_split": {
+          "main_only_wrong": 257,
+          "modifier_only_wrong": 89,
+          "both_wrong": 34
+        },
+        "mean_confidence": 0.9559783935546875,
+        "confidence_correct": 0.976961076259613,
+        "confidence_wrong": 0.8389173150062561,
+        "ece": 0.10797846159934996,
+        "top_confused": [
+          {
+            "true": "05",
+            "pred": "00",
+            "count": 5
+          },
+          {
+            "true": "06",
+            "pred": "00",
+            "count": 5
+          },
+          {
+            "true": "14",
+            "pred": "22",
+            "count": 5
+          },
+          {
+            "true": "16",
+            "pred": "26",
+            "count": 5
+          },
+          {
+            "true": "17",
+            "pred": "27",
+            "count": 5
+          },
+          {
+            "true": "19",
+            "pred": "29",
+            "count": 5
+          },
+          {
+            "true": "41",
+            "pred": "51",
+            "count": 5
+          },
+          {
+            "true": "68",
+            "pred": "08",
+            "count": 5
+          },
+          {
+            "true": "73",
+            "pred": "23",
+            "count": 5
+          },
+          {
+            "true": "74",
+            "pred": "24",
+            "count": 5
+          },
+          {
+            "true": "76",
+            "pred": "26",
+            "count": 5
+          },
+          {
+            "true": "77",
+            "pred": "27",
+            "count": 5
+          },
+          {
+            "true": "79",
+            "pred": "29",
+            "count": 5
+          },
+          {
+            "true": "06",
+            "pred": "96",
+            "count": 4
+          },
+          {
+            "true": "08",
+            "pred": "98",
+            "count": 4
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "06",
+            "acc": 0.6
+          },
+          {
+            "pair": "05",
+            "acc": 0.64
+          },
+          {
+            "pair": "47",
+            "acc": 0.64
+          },
+          {
+            "pair": "65",
+            "acc": 0.64
+          },
+          {
+            "pair": "45",
+            "acc": 0.68
+          },
+          {
+            "pair": "40",
+            "acc": 0.68
+          },
+          {
+            "pair": "42",
+            "acc": 0.68
+          },
+          {
+            "pair": "44",
+            "acc": 0.72
+          },
+          {
+            "pair": "74",
+            "acc": 0.72
+          },
+          {
+            "pair": "76",
+            "acc": 0.72
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.84,
+          "01": 0.92,
+          "02": 0.88,
+          "03": 0.8,
+          "04": 0.92,
+          "05": 0.64,
+          "06": 0.6,
+          "07": 0.76,
+          "08": 0.76,
+          "09": 0.92,
+          "10": 0.84,
+          "11": 1.0,
+          "12": 0.88,
+          "13": 0.76,
+          "14": 0.8,
+          "15": 0.76,
+          "16": 0.8,
+          "17": 0.8,
+          "18": 0.8,
+          "19": 0.8,
+          "20": 0.88,
+          "21": 0.96,
+          "22": 1.0,
+          "23": 0.96,
+          "24": 0.96,
+          "25": 0.8,
+          "26": 0.92,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 0.92,
+          "30": 0.92,
+          "31": 1.0,
+          "32": 0.8,
+          "33": 0.8,
+          "34": 0.88,
+          "35": 0.76,
+          "36": 0.8,
+          "37": 0.96,
+          "38": 1.0,
+          "39": 0.8,
+          "40": 0.68,
+          "41": 0.76,
+          "42": 0.68,
+          "43": 0.76,
+          "44": 0.72,
+          "45": 0.68,
+          "46": 0.72,
+          "47": 0.64,
+          "48": 0.88,
+          "49": 0.84,
+          "50": 0.84,
+          "51": 0.84,
+          "52": 0.84,
+          "53": 0.8,
+          "54": 0.88,
+          "55": 0.88,
+          "56": 0.84,
+          "57": 0.8,
+          "58": 0.84,
+          "59": 0.92,
+          "60": 0.8,
+          "61": 0.8,
+          "62": 0.76,
+          "63": 0.8,
+          "64": 0.88,
+          "65": 0.64,
+          "66": 0.8,
+          "67": 0.84,
+          "68": 0.8,
+          "69": 0.84,
+          "70": 0.88,
+          "71": 1.0,
+          "72": 0.8,
+          "73": 0.8,
+          "74": 0.72,
+          "75": 0.76,
+          "76": 0.72,
+          "77": 0.8,
+          "78": 0.8,
+          "79": 0.8,
+          "80": 0.92,
+          "81": 0.96,
+          "82": 0.92,
+          "83": 0.88,
+          "84": 1.0,
+          "85": 0.76,
+          "86": 1.0,
+          "87": 0.96,
+          "88": 0.92,
+          "89": 0.88,
+          "90": 1.0,
+          "91": 0.96,
+          "92": 0.92,
+          "93": 0.96,
+          "94": 0.84,
+          "95": 0.84,
+          "96": 0.88,
+          "97": 1.0,
+          "98": 0.96,
+          "99": 0.96
+        },
+        "profile_wise_pair_acc": {
+          "SYN031": 1.0,
+          "SYN032": 0.758,
+          "SYN033": 0.992,
+          "SYN034": 0.984,
+          "SYN035": 0.506
+        },
+        "profile_n": {
+          "SYN031": 500,
+          "SYN032": 500,
+          "SYN033": 500,
+          "SYN034": 500,
+          "SYN035": 500
+        }
+      }
+    },
+    "B_synth_trained": {
+      "syn026_030_test": {
+        "pair_acc": 0.9892,
+        "n": 2500,
+        "errors": 27,
+        "main_acc": 0.994,
+        "modifier_acc": 0.9952,
+        "error_split": {
+          "main_only_wrong": 15,
+          "modifier_only_wrong": 12,
+          "both_wrong": 0
+        },
+        "mean_confidence": 0.9883469939231873,
+        "confidence_correct": 0.9908874034881592,
+        "confidence_wrong": 0.7556596398353577,
+        "ece": 0.005756780171394402,
+        "top_confused": [
+          {
+            "true": "00",
+            "pred": "08",
+            "count": 1
+          },
+          {
+            "true": "01",
+            "pred": "81",
+            "count": 1
+          },
+          {
+            "true": "02",
+            "pred": "00",
+            "count": 1
+          },
+          {
+            "true": "05",
+            "pred": "03",
+            "count": 1
+          },
+          {
+            "true": "12",
+            "pred": "14",
+            "count": 1
+          },
+          {
+            "true": "24",
+            "pred": "21",
+            "count": 1
+          },
+          {
+            "true": "28",
+            "pred": "23",
+            "count": 1
+          },
+          {
+            "true": "29",
+            "pred": "22",
+            "count": 1
+          },
+          {
+            "true": "34",
+            "pred": "31",
+            "count": 1
+          },
+          {
+            "true": "35",
+            "pred": "33",
+            "count": 1
+          },
+          {
+            "true": "39",
+            "pred": "32",
+            "count": 1
+          },
+          {
+            "true": "42",
+            "pred": "72",
+            "count": 1
+          },
+          {
+            "true": "44",
+            "pred": "54",
+            "count": 1
+          },
+          {
+            "true": "46",
+            "pred": "56",
+            "count": 1
+          },
+          {
+            "true": "60",
+            "pred": "00",
+            "count": 1
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "98",
+            "acc": 0.92
+          },
+          {
+            "pair": "91",
+            "acc": 0.92
+          },
+          {
+            "pair": "00",
+            "acc": 0.96
+          },
+          {
+            "pair": "01",
+            "acc": 0.96
+          },
+          {
+            "pair": "12",
+            "acc": 0.96
+          },
+          {
+            "pair": "24",
+            "acc": 0.96
+          },
+          {
+            "pair": "02",
+            "acc": 0.96
+          },
+          {
+            "pair": "05",
+            "acc": 0.96
+          },
+          {
+            "pair": "42",
+            "acc": 0.96
+          },
+          {
+            "pair": "60",
+            "acc": 0.96
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.96,
+          "01": 0.96,
+          "02": 0.96,
+          "03": 1.0,
+          "04": 1.0,
+          "05": 0.96,
+          "06": 1.0,
+          "07": 1.0,
+          "08": 1.0,
+          "09": 1.0,
+          "10": 1.0,
+          "11": 1.0,
+          "12": 0.96,
+          "13": 1.0,
+          "14": 1.0,
+          "15": 1.0,
+          "16": 1.0,
+          "17": 1.0,
+          "18": 1.0,
+          "19": 1.0,
+          "20": 1.0,
+          "21": 1.0,
+          "22": 1.0,
+          "23": 1.0,
+          "24": 0.96,
+          "25": 1.0,
+          "26": 1.0,
+          "27": 1.0,
+          "28": 0.96,
+          "29": 0.96,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 0.96,
+          "35": 0.96,
+          "36": 1.0,
+          "37": 1.0,
+          "38": 1.0,
+          "39": 0.96,
+          "40": 1.0,
+          "41": 1.0,
+          "42": 0.96,
+          "43": 1.0,
+          "44": 0.96,
+          "45": 1.0,
+          "46": 0.96,
+          "47": 1.0,
+          "48": 1.0,
+          "49": 1.0,
+          "50": 1.0,
+          "51": 1.0,
+          "52": 1.0,
+          "53": 1.0,
+          "54": 1.0,
+          "55": 1.0,
+          "56": 1.0,
+          "57": 1.0,
+          "58": 1.0,
+          "59": 1.0,
+          "60": 0.96,
+          "61": 1.0,
+          "62": 1.0,
+          "63": 1.0,
+          "64": 1.0,
+          "65": 1.0,
+          "66": 1.0,
+          "67": 1.0,
+          "68": 0.96,
+          "69": 1.0,
+          "70": 1.0,
+          "71": 1.0,
+          "72": 1.0,
+          "73": 1.0,
+          "74": 0.96,
+          "75": 1.0,
+          "76": 1.0,
+          "77": 1.0,
+          "78": 1.0,
+          "79": 1.0,
+          "80": 1.0,
+          "81": 1.0,
+          "82": 1.0,
+          "83": 0.96,
+          "84": 1.0,
+          "85": 1.0,
+          "86": 0.96,
+          "87": 1.0,
+          "88": 1.0,
+          "89": 1.0,
+          "90": 0.96,
+          "91": 0.92,
+          "92": 1.0,
+          "93": 1.0,
+          "94": 0.96,
+          "95": 1.0,
+          "96": 1.0,
+          "97": 0.96,
+          "98": 0.92,
+          "99": 0.96
+        },
+        "profile_wise_pair_acc": {
+          "SYN026": 1.0,
+          "SYN027": 0.954,
+          "SYN028": 0.996,
+          "SYN029": 1.0,
+          "SYN030": 0.996
+        },
+        "profile_n": {
+          "SYN026": 500,
+          "SYN027": 500,
+          "SYN028": 500,
+          "SYN029": 500,
+          "SYN030": 500
+        }
+      },
+      "syn031_035_unseen": {
+        "pair_acc": 0.986,
+        "n": 2500,
+        "errors": 35,
+        "main_acc": 0.9924,
+        "modifier_acc": 0.992,
+        "error_split": {
+          "main_only_wrong": 15,
+          "modifier_only_wrong": 16,
+          "both_wrong": 4
+        },
+        "mean_confidence": 0.9888244271278381,
+        "confidence_correct": 0.9915427565574646,
+        "confidence_wrong": 0.7973762154579163,
+        "ece": 0.005236437392234814,
+        "top_confused": [
+          {
+            "true": "53",
+            "pred": "55",
+            "count": 2
+          },
+          {
+            "true": "60",
+            "pred": "00",
+            "count": 2
+          },
+          {
+            "true": "61",
+            "pred": "01",
+            "count": 2
+          },
+          {
+            "true": "63",
+            "pred": "08",
+            "count": 2
+          },
+          {
+            "true": "76",
+            "pred": "26",
+            "count": 2
+          },
+          {
+            "true": "82",
+            "pred": "89",
+            "count": 2
+          },
+          {
+            "true": "03",
+            "pred": "08",
+            "count": 1
+          },
+          {
+            "true": "19",
+            "pred": "12",
+            "count": 1
+          },
+          {
+            "true": "23",
+            "pred": "28",
+            "count": 1
+          },
+          {
+            "true": "34",
+            "pred": "31",
+            "count": 1
+          },
+          {
+            "true": "39",
+            "pred": "36",
+            "count": 1
+          },
+          {
+            "true": "43",
+            "pred": "45",
+            "count": 1
+          },
+          {
+            "true": "53",
+            "pred": "75",
+            "count": 1
+          },
+          {
+            "true": "58",
+            "pred": "68",
+            "count": 1
+          },
+          {
+            "true": "59",
+            "pred": "56",
+            "count": 1
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "63",
+            "acc": 0.84
+          },
+          {
+            "pair": "53",
+            "acc": 0.88
+          },
+          {
+            "pair": "61",
+            "acc": 0.88
+          },
+          {
+            "pair": "60",
+            "acc": 0.92
+          },
+          {
+            "pair": "82",
+            "acc": 0.92
+          },
+          {
+            "pair": "76",
+            "acc": 0.92
+          },
+          {
+            "pair": "03",
+            "acc": 0.96
+          },
+          {
+            "pair": "19",
+            "acc": 0.96
+          },
+          {
+            "pair": "59",
+            "acc": 0.96
+          },
+          {
+            "pair": "43",
+            "acc": 0.96
+          }
+        ],
+        "per_class_acc": {
+          "00": 1.0,
+          "01": 1.0,
+          "02": 1.0,
+          "03": 0.96,
+          "04": 1.0,
+          "05": 1.0,
+          "06": 1.0,
+          "07": 1.0,
+          "08": 1.0,
+          "09": 1.0,
+          "10": 1.0,
+          "11": 1.0,
+          "12": 1.0,
+          "13": 1.0,
+          "14": 1.0,
+          "15": 1.0,
+          "16": 1.0,
+          "17": 1.0,
+          "18": 1.0,
+          "19": 0.96,
+          "20": 1.0,
+          "21": 1.0,
+          "22": 1.0,
+          "23": 0.96,
+          "24": 1.0,
+          "25": 1.0,
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 0.96,
+          "35": 1.0,
+          "36": 1.0,
+          "37": 1.0,
+          "38": 1.0,
+          "39": 0.96,
+          "40": 1.0,
+          "41": 1.0,
+          "42": 1.0,
+          "43": 0.96,
+          "44": 1.0,
+          "45": 1.0,
+          "46": 1.0,
+          "47": 1.0,
+          "48": 1.0,
+          "49": 1.0,
+          "50": 1.0,
+          "51": 1.0,
+          "52": 1.0,
+          "53": 0.88,
+          "54": 1.0,
+          "55": 1.0,
+          "56": 1.0,
+          "57": 1.0,
+          "58": 0.96,
+          "59": 0.96,
+          "60": 0.92,
+          "61": 0.88,
+          "62": 0.96,
+          "63": 0.84,
+          "64": 1.0,
+          "65": 0.96,
+          "66": 0.96,
+          "67": 0.96,
+          "68": 0.96,
+          "69": 0.96,
+          "70": 1.0,
+          "71": 1.0,
+          "72": 0.96,
+          "73": 0.96,
+          "74": 0.96,
+          "75": 1.0,
+          "76": 0.92,
+          "77": 1.0,
+          "78": 1.0,
+          "79": 1.0,
+          "80": 1.0,
+          "81": 1.0,
+          "82": 0.92,
+          "83": 1.0,
+          "84": 1.0,
+          "85": 1.0,
+          "86": 1.0,
+          "87": 1.0,
+          "88": 1.0,
+          "89": 1.0,
+          "90": 1.0,
+          "91": 0.96,
+          "92": 1.0,
+          "93": 1.0,
+          "94": 1.0,
+          "95": 0.96,
+          "96": 1.0,
+          "97": 1.0,
+          "98": 1.0,
+          "99": 1.0
+        },
+        "profile_wise_pair_acc": {
+          "SYN031": 1.0,
+          "SYN032": 0.99,
+          "SYN033": 1.0,
+          "SYN034": 1.0,
+          "SYN035": 0.94
+        },
+        "profile_n": {
+          "SYN031": 500,
+          "SYN032": 500,
+          "SYN033": 500,
+          "SYN034": 500,
+          "SYN035": 500
+        }
+      }
+    },
+    "B2_penstyles_trained": {
+      "syn026_030_test": {
+        "pair_acc": 0.9764,
+        "n": 2500,
+        "errors": 59,
+        "main_acc": 0.9948,
+        "modifier_acc": 0.9816,
+        "error_split": {
+          "main_only_wrong": 13,
+          "modifier_only_wrong": 46,
+          "both_wrong": 0
+        },
+        "mean_confidence": 0.9822941422462463,
+        "confidence_correct": 0.9871325492858887,
+        "confidence_wrong": 0.7821118831634521,
+        "ece": 0.006210186338424717,
+        "top_confused": [
+          {
+            "true": "05",
+            "pred": "06",
+            "count": 4
+          },
+          {
+            "true": "25",
+            "pred": "26",
+            "count": 3
+          },
+          {
+            "true": "55",
+            "pred": "56",
+            "count": 3
+          },
+          {
+            "true": "24",
+            "pred": "21",
+            "count": 2
+          },
+          {
+            "true": "58",
+            "pred": "56",
+            "count": 2
+          },
+          {
+            "true": "74",
+            "pred": "71",
+            "count": 2
+          },
+          {
+            "true": "85",
+            "pred": "86",
+            "count": 2
+          },
+          {
+            "true": "00",
+            "pred": "08",
+            "count": 1
+          },
+          {
+            "true": "02",
+            "pred": "00",
+            "count": 1
+          },
+          {
+            "true": "02",
+            "pred": "09",
+            "count": 1
+          },
+          {
+            "true": "05",
+            "pred": "03",
+            "count": 1
+          },
+          {
+            "true": "08",
+            "pred": "09",
+            "count": 1
+          },
+          {
+            "true": "12",
+            "pred": "14",
+            "count": 1
+          },
+          {
+            "true": "12",
+            "pred": "19",
+            "count": 1
+          },
+          {
+            "true": "15",
+            "pred": "16",
+            "count": 1
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "05",
+            "acc": 0.8
+          },
+          {
+            "pair": "25",
+            "acc": 0.88
+          },
+          {
+            "pair": "55",
+            "acc": 0.88
+          },
+          {
+            "pair": "12",
+            "acc": 0.92
+          },
+          {
+            "pair": "24",
+            "acc": 0.92
+          },
+          {
+            "pair": "52",
+            "acc": 0.92
+          },
+          {
+            "pair": "32",
+            "acc": 0.92
+          },
+          {
+            "pair": "02",
+            "acc": 0.92
+          },
+          {
+            "pair": "42",
+            "acc": 0.92
+          },
+          {
+            "pair": "58",
+            "acc": 0.92
+          }
+        ],
+        "per_class_acc": {
+          "00": 0.96,
+          "01": 1.0,
+          "02": 0.92,
+          "03": 1.0,
+          "04": 1.0,
+          "05": 0.8,
+          "06": 1.0,
+          "07": 1.0,
+          "08": 0.96,
+          "09": 1.0,
+          "10": 1.0,
+          "11": 1.0,
+          "12": 0.92,
+          "13": 1.0,
+          "14": 1.0,
+          "15": 0.96,
+          "16": 1.0,
+          "17": 1.0,
+          "18": 1.0,
+          "19": 1.0,
+          "20": 1.0,
+          "21": 1.0,
+          "22": 1.0,
+          "23": 0.96,
+          "24": 0.92,
+          "25": 0.88,
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 0.92,
+          "33": 0.96,
+          "34": 0.96,
+          "35": 0.96,
+          "36": 1.0,
+          "37": 1.0,
+          "38": 0.96,
+          "39": 1.0,
+          "40": 1.0,
+          "41": 0.96,
+          "42": 0.92,
+          "43": 0.96,
+          "44": 0.96,
+          "45": 0.96,
+          "46": 0.96,
+          "47": 0.96,
+          "48": 0.96,
+          "49": 1.0,
+          "50": 1.0,
+          "51": 1.0,
+          "52": 0.92,
+          "53": 1.0,
+          "54": 0.96,
+          "55": 0.88,
+          "56": 1.0,
+          "57": 1.0,
+          "58": 0.92,
+          "59": 1.0,
+          "60": 1.0,
+          "61": 1.0,
+          "62": 1.0,
+          "63": 0.96,
+          "64": 1.0,
+          "65": 1.0,
+          "66": 1.0,
+          "67": 1.0,
+          "68": 0.92,
+          "69": 1.0,
+          "70": 1.0,
+          "71": 1.0,
+          "72": 0.96,
+          "73": 1.0,
+          "74": 0.92,
+          "75": 0.96,
+          "76": 1.0,
+          "77": 0.96,
+          "78": 0.96,
+          "79": 1.0,
+          "80": 1.0,
+          "81": 1.0,
+          "82": 1.0,
+          "83": 0.96,
+          "84": 1.0,
+          "85": 0.92,
+          "86": 1.0,
+          "87": 1.0,
+          "88": 1.0,
+          "89": 1.0,
+          "90": 1.0,
+          "91": 0.96,
+          "92": 1.0,
+          "93": 0.92,
+          "94": 0.96,
+          "95": 1.0,
+          "96": 1.0,
+          "97": 1.0,
+          "98": 0.96,
+          "99": 0.96
+        },
+        "profile_wise_pair_acc": {
+          "SYN026": 1.0,
+          "SYN027": 0.908,
+          "SYN028": 0.996,
+          "SYN029": 0.978,
+          "SYN030": 1.0
+        },
+        "profile_n": {
+          "SYN026": 500,
+          "SYN027": 500,
+          "SYN028": 500,
+          "SYN029": 500,
+          "SYN030": 500
+        }
+      },
+      "syn031_035_unseen": {
+        "pair_acc": 0.9864,
+        "n": 2500,
+        "errors": 34,
+        "main_acc": 0.9984,
+        "modifier_acc": 0.9876,
+        "error_split": {
+          "main_only_wrong": 3,
+          "modifier_only_wrong": 30,
+          "both_wrong": 1
+        },
+        "mean_confidence": 0.9890263676643372,
+        "confidence_correct": 0.9915304183959961,
+        "confidence_wrong": 0.8074155449867249,
+        "ece": 0.004530483078956556,
+        "top_confused": [
+          {
+            "true": "05",
+            "pred": "06",
+            "count": 4
+          },
+          {
+            "true": "25",
+            "pred": "26",
+            "count": 3
+          },
+          {
+            "true": "35",
+            "pred": "36",
+            "count": 2
+          },
+          {
+            "true": "52",
+            "pred": "55",
+            "count": 2
+          },
+          {
+            "true": "65",
+            "pred": "66",
+            "count": 2
+          },
+          {
+            "true": "95",
+            "pred": "96",
+            "count": 2
+          },
+          {
+            "true": "15",
+            "pred": "16",
+            "count": 1
+          },
+          {
+            "true": "18",
+            "pred": "16",
+            "count": 1
+          },
+          {
+            "true": "24",
+            "pred": "21",
+            "count": 1
+          },
+          {
+            "true": "32",
+            "pred": "37",
+            "count": 1
+          },
+          {
+            "true": "34",
+            "pred": "31",
+            "count": 1
+          },
+          {
+            "true": "39",
+            "pred": "36",
+            "count": 1
+          },
+          {
+            "true": "42",
+            "pred": "45",
+            "count": 1
+          },
+          {
+            "true": "43",
+            "pred": "45",
+            "count": 1
+          },
+          {
+            "true": "45",
+            "pred": "46",
+            "count": 1
+          }
+        ],
+        "worst_classes": [
+          {
+            "pair": "05",
+            "acc": 0.84
+          },
+          {
+            "pair": "25",
+            "acc": 0.88
+          },
+          {
+            "pair": "52",
+            "acc": 0.88
+          },
+          {
+            "pair": "35",
+            "acc": 0.92
+          },
+          {
+            "pair": "63",
+            "acc": 0.92
+          },
+          {
+            "pair": "53",
+            "acc": 0.92
+          },
+          {
+            "pair": "95",
+            "acc": 0.92
+          },
+          {
+            "pair": "65",
+            "acc": 0.92
+          },
+          {
+            "pair": "39",
+            "acc": 0.96
+          },
+          {
+            "pair": "34",
+            "acc": 0.96
+          }
+        ],
+        "per_class_acc": {
+          "00": 1.0,
+          "01": 1.0,
+          "02": 1.0,
+          "03": 1.0,
+          "04": 1.0,
+          "05": 0.84,
+          "06": 1.0,
+          "07": 1.0,
+          "08": 1.0,
+          "09": 1.0,
+          "10": 1.0,
+          "11": 1.0,
+          "12": 1.0,
+          "13": 1.0,
+          "14": 1.0,
+          "15": 0.96,
+          "16": 1.0,
+          "17": 1.0,
+          "18": 0.96,
+          "19": 1.0,
+          "20": 1.0,
+          "21": 1.0,
+          "22": 1.0,
+          "23": 1.0,
+          "24": 0.96,
+          "25": 0.88,
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 0.96,
+          "33": 1.0,
+          "34": 0.96,
+          "35": 0.92,
+          "36": 1.0,
+          "37": 1.0,
+          "38": 1.0,
+          "39": 0.96,
+          "40": 1.0,
+          "41": 1.0,
+          "42": 0.96,
+          "43": 0.96,
+          "44": 1.0,
+          "45": 0.96,
+          "46": 1.0,
+          "47": 1.0,
+          "48": 1.0,
+          "49": 1.0,
+          "50": 1.0,
+          "51": 1.0,
+          "52": 0.88,
+          "53": 0.92,
+          "54": 1.0,
+          "55": 1.0,
+          "56": 1.0,
+          "57": 1.0,
+          "58": 0.96,
+          "59": 1.0,
+          "60": 0.96,
+          "61": 1.0,
+          "62": 1.0,
+          "63": 0.92,
+          "64": 1.0,
+          "65": 0.92,
+          "66": 1.0,
+          "67": 1.0,
+          "68": 1.0,
+          "69": 1.0,
+          "70": 1.0,
+          "71": 1.0,
+          "72": 0.96,
+          "73": 1.0,
+          "74": 1.0,
+          "75": 0.96,
+          "76": 1.0,
+          "77": 1.0,
+          "78": 1.0,
+          "79": 1.0,
+          "80": 1.0,
+          "81": 1.0,
+          "82": 1.0,
+          "83": 1.0,
+          "84": 1.0,
+          "85": 1.0,
+          "86": 1.0,
+          "87": 1.0,
+          "88": 0.96,
+          "89": 1.0,
+          "90": 1.0,
+          "91": 1.0,
+          "92": 1.0,
+          "93": 1.0,
+          "94": 1.0,
+          "95": 0.92,
+          "96": 1.0,
+          "97": 1.0,
+          "98": 1.0,
+          "99": 1.0
+        },
+        "profile_wise_pair_acc": {
+          "SYN031": 1.0,
+          "SYN032": 0.97,
+          "SYN033": 0.996,
+          "SYN034": 0.98,
+          "SYN035": 0.986
+        },
+        "profile_n": {
+          "SYN031": 500,
+          "SYN032": 500,
+          "SYN033": 500,
+          "SYN034": 500,
+          "SYN035": 500
+        }
+      }
+    },
+    "B3_combined_synth_trained": {
+      "syn026_030_test": {
+        "pair_acc": 0.9968,
+        "n": 2500,
+        "errors": 8,
+        "main_acc": 0.9992,
+        "modifier_acc": 0.9976,
+        "error_split": {
+          "main_only_wrong": 2,
+          "modifier_only_wrong": 6,
+          "both_wrong": 0
+        },
+        "modifier_5_to_6": 1,
+        "modifier_6_to_5": 0,
+        "modifier_5_n": 250,
+        "modifier_6_n": 250,
+        "ece": 0.004591486954689021,
+        "top_confused": [
+          {
+            "true": "05",
+            "pred": "03",
+            "count": 1
+          },
+          {
+            "true": "05",
+            "pred": "06",
+            "count": 1
+          },
+          {
+            "true": "29",
+            "pred": "22",
+            "count": 1
+          },
+          {
+            "true": "35",
+            "pred": "33",
+            "count": 1
+          },
+          {
+            "true": "36",
+            "pred": "30",
+            "count": 1
+          },
+          {
+            "true": "91",
+            "pred": "51",
+            "count": 1
+          },
+          {
+            "true": "98",
+            "pred": "78",
+            "count": 1
+          },
+          {
+            "true": "99",
+            "pred": "92",
+            "count": 1
+          }
+        ],
+        "profile_wise_pair_acc": {
+          "SYN026": 1.0,
+          "SYN027": 0.986,
+          "SYN028": 0.998,
+          "SYN029": 1.0,
+          "SYN030": 1.0
+        }
+      },
+      "syn031_035_unseen": {
+        "pair_acc": 0.9992,
+        "n": 2500,
+        "errors": 2,
+        "main_acc": 1.0,
+        "modifier_acc": 0.9992,
+        "error_split": {
+          "main_only_wrong": 0,
+          "modifier_only_wrong": 2,
+          "both_wrong": 0
+        },
+        "modifier_5_to_6": 1,
+        "modifier_6_to_5": 0,
+        "modifier_5_n": 250,
+        "modifier_6_n": 250,
+        "ece": 0.0017330360412597474,
+        "top_confused": [
+          {
+            "true": "88",
+            "pred": "80",
+            "count": 1
+          },
+          {
+            "true": "95",
+            "pred": "96",
+            "count": 1
+          }
+        ],
+        "profile_wise_pair_acc": {
+          "SYN031": 1.0,
+          "SYN032": 0.996,
+          "SYN033": 1.0,
+          "SYN034": 1.0,
+          "SYN035": 1.0
+        }
+      }
+    }
+  },
+  "accuracy_table_dataset_x_model": {
+    "A1_kaggle_printed_reproduction": {
+      "pen_styles_test_SIM26_30": 0.4704,
+      "syn026_030_test": 0.4968,
+      "syn031_035_unseen": 0.598
+    },
+    "A2_font_printed": {
+      "pen_styles_test_SIM26_30": 0.6732,
+      "syn026_030_test": 0.88,
+      "syn031_035_unseen": 0.848
+    },
+    "B_synth_trained": {
+      "pen_styles_test_SIM26_30": 0.9136,
+      "syn026_030_test": 0.9892,
+      "syn031_035_unseen": 0.986
+    },
+    "B2_penstyles_trained": {
+      "pen_styles_test_SIM26_30": 0.9784,
+      "syn026_030_test": 0.9764,
+      "syn031_035_unseen": 0.9864
+    },
+    "B3_combined_synth_trained": {
+      "pen_styles_test_SIM26_30": 0.994,
+      "syn026_030_test": 0.9968,
+      "syn031_035_unseen": 0.9992
+    }
+  },
+  "v1_synthetic_record_separate": {
+    "note": "V1 numbers on SYN026-SYN030 kept separate, not merged with pen-styles.",
+    "A1_kaggle_printed_v1_record": 0.4848,
+    "A1_reproduction_reevaluated_here": 0.4968,
+    "A2_font_printed": 0.88,
+    "B_synth_trained": 0.9892,
+    "unseen_syn031_035": {
+      "A1": 0.598,
+      "A2": 0.848,
+      "B": 0.986
+    }
+  },
+  "b3_training": {
+    "recipe": "Fine-tune clone of A2 font-printed weights, Adam 3e-4, batch 128, max 14 epochs, EarlyStopping val_loss patience 5 restore_best_weights (Model B/B2 recipe); training data = pen-styles train SIM01-SIM21 (10,500) + our synthetic SYN001-SYN021 train profiles (10,500), both synthetic/virtual profiles, genuine writers = 0; validation = pen-styles SIM22-SIM25 (2,000) only, for model selection; test SIM26-SIM30 (2,500) evaluated once for this candidate.",
+    "epochs_run": 14,
+    "best_val_loss": 0.004437458701431751,
+    "validation": {
+      "pair_acc": 0.9995,
+      "n": 2000,
+      "errors": 1,
+      "main_acc": 1.0,
+      "modifier_acc": 0.9995,
+      "error_split": {
+        "main_only_wrong": 0,
+        "modifier_only_wrong": 1,
+        "both_wrong": 0
+      },
+      "modifier_5_to_6": 0,
+      "modifier_6_to_5": 1,
+      "modifier_5_n": 200,
+      "modifier_6_n": 200,
+      "ece": 0.0012821387648582457,
+      "top_confused": [
+        {
+          "true": "46",
+          "pred": "45",
+          "count": 1
+        }
+      ],
+      "profile_wise_pair_acc": {
+        "SIM22": 1.0,
+        "SIM23": 1.0,
+        "SIM24": 1.0,
+        "SIM25": 0.998
+      }
+    },
+    "weights": "models/gole_q3_b3_combined_synth.keras"
+  },
+  "modifier_5_6_improvement_attempts": {
+    "protocol": {
+      "train_profiles": "SIM01-SIM21 (n=10500)",
+      "validation_profiles": "SIM22-SIM25 (n=2000), selection/calibration only",
+      "test_profiles": "SIM26-SIM30 (n=2500), evaluated once per candidate",
+      "adoption_rule": "validation pair_acc > B2 validation AND test pair_acc >= 0.9784 (B2 test)",
+      "genuine_writers": 0,
+      "profiles": "virtual/synthetic only, not human writers"
+    },
+    "baseline_B2": {
+      "validation": {
+        "pair_acc": 0.997,
+        "n": 2000,
+        "errors": 6,
+        "main_acc": 0.9995,
+        "modifier_acc": 0.9975,
+        "error_split": {
+          "main_only_wrong": 1,
+          "modifier_only_wrong": 5,
+          "both_wrong": 0
+        },
+        "modifier_5_to_6": 2,
+        "modifier_6_to_5": 0,
+        "modifier_5_n": 200,
+        "modifier_6_n": 200,
+        "ece": 0.002201718896627464,
+        "top_confused": [
+          {
+            "true": "75",
+            "pred": "76",
+            "count": 2
+          },
+          {
+            "true": "28",
+            "pred": "26",
+            "count": 1
+          },
+          {
+            "true": "52",
+            "pred": "55",
+            "count": 1
+          },
+          {
+            "true": "67",
+            "pred": "07",
+            "count": 1
+          },
+          {
+            "true": "72",
+            "pred": "75",
+            "count": 1
+          }
+        ],
+        "profile_wise_pair_acc": {
+          "SIM22": 1.0,
+          "SIM23": 0.998,
+          "SIM24": 0.998,
+          "SIM25": 0.992
+        }
+      },
+      "test": {
+        "pair_acc": 0.9784,
+        "n": 2500,
+        "errors": 54,
+        "main_acc": 0.9988,
+        "modifier_acc": 0.9796,
+        "error_split": {
+          "main_only_wrong": 3,
+          "modifier_only_wrong": 51,
+          "both_wrong": 0
+        },
+        "modifier_5_to_6": 22,
+        "modifier_6_to_5": 1,
+        "modifier_5_n": 250,
+        "modifier_6_n": 250,
+        "ece": 0.010711264371871927,
+        "top_confused": [
+          {
+            "true": "25",
+            "pred": "26",
+            "count": 4
+          },
+          {
+            "true": "75",
+            "pred": "76",
+            "count": 4
+          },
+          {
+            "true": "15",
+            "pred": "16",
+            "count": 3
+          },
+          {
+            "true": "35",
+            "pred": "36",
+            "count": 3
+          },
+          {
+            "true": "95",
+            "pred": "96",
+            "count": 3
+          },
+          {
+            "true": "05",
+            "pred": "06",
+            "count": 2
+          },
+          {
+            "true": "07",
+            "pred": "09",
+            "count": 2
+          },
+          {
+            "true": "52",
+            "pred": "59",
+            "count": 2
+          },
+          {
+            "true": "85",
+            "pred": "86",
+            "count": 2
+          },
+          {
+            "true": "97",
+            "pred": "96",
+            "count": 2
+          }
+        ],
+        "profile_wise_pair_acc": {
+          "SIM26": 0.978,
+          "SIM27": 0.996,
+          "SIM28": 0.998,
+          "SIM29": 0.93,
+          "SIM30": 0.99
+        }
+      }
+    },
+    "candidates": {
+      "CAL_logit_bias": {
+        "delta_class5_logit": -0.23999999999999888,
+        "validation_pair_acc_at_delta": 0.9975,
+        "validation_modifier_nll_at_delta": 0.010101666674017906,
+        "temperature_scaling_validation": [
+          {
+            "T": 0.5,
+            "modifier_nll": 0.008601770736277103
+          },
+          {
+            "T": 0.7,
+            "modifier_nll": 0.00800956878811121
+          },
+          {
+            "T": 0.85,
+            "modifier_nll": 0.008566492237150669
+          },
+          {
+            "T": 1.0,
+            "modifier_nll": 0.009876346215605736
+          },
+          {
+            "T": 1.15,
+            "modifier_nll": 0.01199315208941698
+          },
+          {
+            "T": 1.3,
+            "modifier_nll": 0.015022560022771358
+          },
+          {
+            "T": 1.5,
+            "modifier_nll": 0.020692311227321625
+          },
+          {
+            "T": 2.0,
+            "modifier_nll": 0.04455680400133133
+          }
+        ],
+        "note": "temperature scaling cannot change argmax pair predictions; only the class-5 logit bias can",
+        "validation": {
+          "pair_acc": 0.9975,
+          "n": 2000,
+          "errors": 5,
+          "main_acc": 0.9995,
+          "modifier_acc": 0.998,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 4,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 2,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.002163085043430366,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 2
+            },
+            {
+              "true": "28",
+              "pred": "26",
+              "count": 1
+            },
+            {
+              "true": "52",
+              "pred": "55",
+              "count": 1
+            },
+            {
+              "true": "67",
+              "pred": "07",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 0.998,
+            "SIM24": 0.998,
+            "SIM25": 0.994
+          }
+        },
+        "test": {
+          "pair_acc": 0.9788,
+          "n": 2500,
+          "errors": 53,
+          "main_acc": 0.9988,
+          "modifier_acc": 0.98,
+          "error_split": {
+            "main_only_wrong": 3,
+            "modifier_only_wrong": 50,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 23,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.01051529207229611,
+          "top_confused": [
+            {
+              "true": "25",
+              "pred": "26",
+              "count": 4
+            },
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 4
+            },
+            {
+              "true": "05",
+              "pred": "06",
+              "count": 3
+            },
+            {
+              "true": "15",
+              "pred": "16",
+              "count": 3
+            },
+            {
+              "true": "35",
+              "pred": "36",
+              "count": 3
+            },
+            {
+              "true": "95",
+              "pred": "96",
+              "count": 3
+            },
+            {
+              "true": "07",
+              "pred": "09",
+              "count": 2
+            },
+            {
+              "true": "52",
+              "pred": "59",
+              "count": 2
+            },
+            {
+              "true": "85",
+              "pred": "86",
+              "count": 2
+            },
+            {
+              "true": "97",
+              "pred": "96",
+              "count": 2
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.978,
+            "SIM27": 0.996,
+            "SIM28": 0.998,
+            "SIM29": 0.93,
+            "SIM30": 0.992
+          }
+        }
+      },
+      "CW_modifier_class_weight_3x": {
+        "train_n": 10500,
+        "epochs_run": 14,
+        "best_val_loss_training_scale": 0.011859471909701824,
+        "validation": {
+          "pair_acc": 0.9975,
+          "n": 2000,
+          "errors": 5,
+          "main_acc": 0.9995,
+          "modifier_acc": 0.998,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 4,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 1,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.0025382837057114165,
+          "top_confused": [
+            {
+              "true": "28",
+              "pred": "29",
+              "count": 1
+            },
+            {
+              "true": "39",
+              "pred": "32",
+              "count": 1
+            },
+            {
+              "true": "52",
+              "pred": "55",
+              "count": 1
+            },
+            {
+              "true": "67",
+              "pred": "07",
+              "count": 1
+            },
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 0.998,
+            "SIM24": 0.996,
+            "SIM25": 0.996
+          }
+        },
+        "test": {
+          "pair_acc": 0.982,
+          "n": 2500,
+          "errors": 45,
+          "main_acc": 0.9988,
+          "modifier_acc": 0.9832,
+          "error_split": {
+            "main_only_wrong": 3,
+            "modifier_only_wrong": 42,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 14,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.00773419406414033,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 4
+            },
+            {
+              "true": "25",
+              "pred": "26",
+              "count": 3
+            },
+            {
+              "true": "15",
+              "pred": "16",
+              "count": 2
+            },
+            {
+              "true": "95",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "97",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "99",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "05",
+              "pred": "06",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "09",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "97",
+              "count": 1
+            },
+            {
+              "true": "08",
+              "pred": "09",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.982,
+            "SIM27": 0.99,
+            "SIM28": 1.0,
+            "SIM29": 0.946,
+            "SIM30": 0.992
+          }
+        },
+        "seconds": 433.9
+      },
+      "FOCAL_modifier_gamma2": {
+        "train_n": 10500,
+        "epochs_run": 14,
+        "best_val_loss_training_scale": 0.00792082492262125,
+        "validation": {
+          "pair_acc": 0.995,
+          "n": 2000,
+          "errors": 10,
+          "main_acc": 0.9985,
+          "modifier_acc": 0.9965,
+          "error_split": {
+            "main_only_wrong": 3,
+            "modifier_only_wrong": 7,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 2,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.002942465513944626,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 2
+            },
+            {
+              "true": "05",
+              "pred": "08",
+              "count": 1
+            },
+            {
+              "true": "24",
+              "pred": "21",
+              "count": 1
+            },
+            {
+              "true": "28",
+              "pred": "29",
+              "count": 1
+            },
+            {
+              "true": "39",
+              "pred": "32",
+              "count": 1
+            },
+            {
+              "true": "52",
+              "pred": "55",
+              "count": 1
+            },
+            {
+              "true": "60",
+              "pred": "00",
+              "count": 1
+            },
+            {
+              "true": "65",
+              "pred": "05",
+              "count": 1
+            },
+            {
+              "true": "67",
+              "pred": "07",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 0.998,
+            "SIM24": 0.992,
+            "SIM25": 0.99
+          }
+        },
+        "test": {
+          "pair_acc": 0.9784,
+          "n": 2500,
+          "errors": 54,
+          "main_acc": 0.9992,
+          "modifier_acc": 0.9792,
+          "error_split": {
+            "main_only_wrong": 2,
+            "modifier_only_wrong": 52,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 23,
+          "modifier_6_to_5": 1,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.009841613483428997,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 5
+            },
+            {
+              "true": "25",
+              "pred": "26",
+              "count": 4
+            },
+            {
+              "true": "95",
+              "pred": "96",
+              "count": 4
+            },
+            {
+              "true": "05",
+              "pred": "06",
+              "count": 3
+            },
+            {
+              "true": "15",
+              "pred": "16",
+              "count": 3
+            },
+            {
+              "true": "35",
+              "pred": "36",
+              "count": 2
+            },
+            {
+              "true": "52",
+              "pred": "59",
+              "count": 2
+            },
+            {
+              "true": "97",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "04",
+              "pred": "06",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "09",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.98,
+            "SIM27": 0.992,
+            "SIM28": 0.998,
+            "SIM29": 0.932,
+            "SIM30": 0.99
+          }
+        },
+        "seconds": 146.2
+      },
+      "AUG_targeted_modifier56_x2": {
+        "train_n": 14700,
+        "epochs_run": 14,
+        "best_val_loss_training_scale": 0.010624270886182785,
+        "validation": {
+          "pair_acc": 0.998,
+          "n": 2000,
+          "errors": 4,
+          "main_acc": 0.9995,
+          "modifier_acc": 0.9985,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 3,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 1,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.0024289798438549047,
+          "top_confused": [
+            {
+              "true": "05",
+              "pred": "08",
+              "count": 1
+            },
+            {
+              "true": "09",
+              "pred": "69",
+              "count": 1
+            },
+            {
+              "true": "24",
+              "pred": "21",
+              "count": 1
+            },
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 1.0,
+            "SIM24": 1.0,
+            "SIM25": 0.992
+          }
+        },
+        "test": {
+          "pair_acc": 0.9904,
+          "n": 2500,
+          "errors": 24,
+          "main_acc": 0.9996,
+          "modifier_acc": 0.9908,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 23,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 4,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.005317463123798418,
+          "top_confused": [
+            {
+              "true": "25",
+              "pred": "26",
+              "count": 2
+            },
+            {
+              "true": "97",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "02",
+              "pred": "08",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "97",
+              "count": 1
+            },
+            {
+              "true": "16",
+              "pred": "18",
+              "count": 1
+            },
+            {
+              "true": "21",
+              "pred": "26",
+              "count": 1
+            },
+            {
+              "true": "35",
+              "pred": "36",
+              "count": 1
+            },
+            {
+              "true": "40",
+              "pred": "43",
+              "count": 1
+            },
+            {
+              "true": "46",
+              "pred": "49",
+              "count": 1
+            },
+            {
+              "true": "51",
+              "pred": "50",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.986,
+            "SIM27": 0.996,
+            "SIM28": 1.0,
+            "SIM29": 0.976,
+            "SIM30": 0.994
+          }
+        },
+        "seconds": 181.0
+      },
+      "LONG_30ep_adamw_labelsmooth": {
+        "train_n": 10500,
+        "epochs_run": 30,
+        "best_val_loss_training_scale": 0.85200035572052,
+        "validation": {
+          "pair_acc": 0.997,
+          "n": 2000,
+          "errors": 6,
+          "main_acc": 0.9995,
+          "modifier_acc": 0.9975,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 5,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 3,
+          "modifier_6_to_5": 0,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.01491445803642273,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 3
+            },
+            {
+              "true": "03",
+              "pred": "93",
+              "count": 1
+            },
+            {
+              "true": "05",
+              "pred": "08",
+              "count": 1
+            },
+            {
+              "true": "28",
+              "pred": "29",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 0.994,
+            "SIM24": 1.0,
+            "SIM25": 0.994
+          }
+        },
+        "test": {
+          "pair_acc": 0.9876,
+          "n": 2500,
+          "errors": 31,
+          "main_acc": 0.9988,
+          "modifier_acc": 0.9888,
+          "error_split": {
+            "main_only_wrong": 3,
+            "modifier_only_wrong": 28,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 12,
+          "modifier_6_to_5": 1,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.018830529522895816,
+          "top_confused": [
+            {
+              "true": "75",
+              "pred": "76",
+              "count": 3
+            },
+            {
+              "true": "25",
+              "pred": "26",
+              "count": 2
+            },
+            {
+              "true": "95",
+              "pred": "96",
+              "count": 2
+            },
+            {
+              "true": "02",
+              "pred": "92",
+              "count": 1
+            },
+            {
+              "true": "05",
+              "pred": "06",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "02",
+              "count": 1
+            },
+            {
+              "true": "07",
+              "pred": "97",
+              "count": 1
+            },
+            {
+              "true": "15",
+              "pred": "16",
+              "count": 1
+            },
+            {
+              "true": "15",
+              "pred": "18",
+              "count": 1
+            },
+            {
+              "true": "16",
+              "pred": "18",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.992,
+            "SIM27": 0.994,
+            "SIM28": 1.0,
+            "SIM29": 0.958,
+            "SIM30": 0.994
+          }
+        },
+        "seconds": 561.2
+      },
+      "COMBO_DATA_pen_plus_syn_train": {
+        "train_n": 21000,
+        "epochs_run": 14,
+        "best_val_loss_training_scale": 0.004437458701431751,
+        "validation": {
+          "pair_acc": 0.9995,
+          "n": 2000,
+          "errors": 1,
+          "main_acc": 1.0,
+          "modifier_acc": 0.9995,
+          "error_split": {
+            "main_only_wrong": 0,
+            "modifier_only_wrong": 1,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 0,
+          "modifier_6_to_5": 1,
+          "modifier_5_n": 200,
+          "modifier_6_n": 200,
+          "ece": 0.0012821387648582457,
+          "top_confused": [
+            {
+              "true": "46",
+              "pred": "45",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM22": 1.0,
+            "SIM23": 1.0,
+            "SIM24": 1.0,
+            "SIM25": 0.998
+          }
+        },
+        "test": {
+          "pair_acc": 0.994,
+          "n": 2500,
+          "errors": 15,
+          "main_acc": 0.9996,
+          "modifier_acc": 0.9944,
+          "error_split": {
+            "main_only_wrong": 1,
+            "modifier_only_wrong": 14,
+            "both_wrong": 0
+          },
+          "modifier_5_to_6": 1,
+          "modifier_6_to_5": 1,
+          "modifier_5_n": 250,
+          "modifier_6_n": 250,
+          "ece": 0.0022426162242889266,
+          "top_confused": [
+            {
+              "true": "07",
+              "pred": "97",
+              "count": 1
+            },
+            {
+              "true": "12",
+              "pred": "19",
+              "count": 1
+            },
+            {
+              "true": "16",
+              "pred": "18",
+              "count": 1
+            },
+            {
+              "true": "32",
+              "pred": "37",
+              "count": 1
+            },
+            {
+              "true": "46",
+              "pred": "45",
+              "count": 1
+            },
+            {
+              "true": "49",
+              "pred": "42",
+              "count": 1
+            },
+            {
+              "true": "51",
+              "pred": "50",
+              "count": 1
+            },
+            {
+              "true": "51",
+              "pred": "54",
+              "count": 1
+            },
+            {
+              "true": "52",
+              "pred": "59",
+              "count": 1
+            },
+            {
+              "true": "59",
+              "pred": "56",
+              "count": 1
+            }
+          ],
+          "profile_wise_pair_acc": {
+            "SIM26": 0.98,
+            "SIM27": 0.998,
+            "SIM28": 1.0,
+            "SIM29": 0.998,
+            "SIM30": 0.994
+          }
+        },
+        "seconds": 552.3
+      }
+    },
+    "adopted": {
+      "candidate": "COMBO_DATA_pen_plus_syn_train",
+      "as_model": "B3_combined_synth_trained",
+      "weights": "models/gole_q3_b3_combined_synth.keras",
+      "why": "Highest validation pair accuracy of all candidates (99.95% vs B2 99.70% on SIM22-SIM25) and held-out test not degraded (99.40% vs B2 97.84% on SIM26-SIM30, evaluated once per candidate). Modifier 5->6 test confusions 22 -> 1 (of 250 true modifier-5 samples); 6->5 unchanged at 1. B3 cross-dataset figures were evaluated after adoption, for reporting only.",
+      "b2_kept_as": "pen-styles-only ablation in all tables"
+    },
+    "script": "shared/q3_modifier56_experiments.py (repo: scripts/q3_modifier56_experiments.py)"
+  }
+}
