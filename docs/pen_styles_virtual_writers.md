@@ -9,7 +9,7 @@ not human-written, zero human participants, genuine writers = 0.** The
 collection app (`app/`) remains ready for real volunteers; no volunteer
 data exists yet. Full measured data: `results/q3_penstyles_metrics.json`.
 Script: `scripts/q3_penstyles.py` (repo copy; assessment copy in
-`shared/q3_penstyles.py`).
+`scripts/q3_penstyles.py`).
 
 ## Independent verification (measured)
 
