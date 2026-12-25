@@ -27,17 +27,17 @@ prepared for a future collection targeting 30 volunteers (minimum 10).
 Synthetic profiles are not people, and synthetic results must never be
 described as human handwriting results.
 
+## Virtual writers and results
+
+![Study flow](assets/architecture.png)
+
+![Virtual writer profiles gallery (synthetic)](assets/q3_virtual_writer_gallery.png)
+
+![Pen-styles model comparison](assets/q3_penstyles_model_comparison.png)
+
 ## AI assistance disclosure
 
-This repository — code, collection app, and documentation — was
-prepared with AI assistance as part of the eSetu Gole ML assessment.
-Sources cited: the official `@gole-number-system/gole-core` package
-and GoleStandard fonts (eSetu Solutions, https://www.esetu.in) and the
-Kaggle Gole Numerals dataset
-(https://www.kaggle.com/datasets/revelly/gole-numerals-dataset).
-The synthetic samples are programmatic transforms of official-font
-glyphs — not AI-generated handwriting and not human data. No volunteer
-data was generated, simulated as if real, or estimated.
+I directed the project development, defined the requirements, reviewed experimental results and guided improvements. I used AI tools to assist with technical decisions, implementation, synthetic data generation, testing and documentation — Muse (Meta) for engineering and analysis, and ChatGPT for the supplementary pen-style handwriting dataset, which I supplied.
 
 ## Setup
 
@@ -84,6 +84,13 @@ python scripts/gen_handwriting.py    # synthetic dataset -> data/,
                                      #   stats/figures -> results/
 python scripts/train_q3.py           # printed-only vs synthetic-trained
                                      #   comparison -> results/q3_metrics.json
+python scripts/q3_penstyles.py       # pen-styles virtual-writer verification,
+                                     #   A1/A2/B eval + B2 retrain (needs the
+                                     #   user-provided dataset in data/pen_styles/,
+                                     #   not redistributed; see docs)
+python scripts/q3_modifier56_experiments.py
+                                     # modifier 5-vs-6 candidates -> B3
+                                     #   (same dataset requirement)
 ```
 
 `scripts/train_q3.py` also needs the Kaggle glyph dataset
@@ -137,10 +144,27 @@ Training on synthetic handwriting styles improves held-out synthetic
 profile accuracy by +10.92 points over the font-printed model and
 +50.44 points over Kaggle-printed-only. Model B mean confidence 0.988;
 worst classes 91 and 98 (92% each, 25 samples/class). Most-confused
-pairs are singletons (27 errors total), e.g. 01->81, 24->21, 36->30 in
-the printed model - see `docs/glyph_design_feedback.md`.
+pairs are singletons (27 errors total), e.g. 01->81, 02->00, 24->21.
+Per-model confusions (V2 correction): A1 26->29/41->11/71->11 (15 each),
+A2 91->01/61->01 (5 each), 15->16/24->21/36->30 (4 each) — the A2 list
+must not be described as generic printed-only confusions. See
+`docs/glyph_design_feedback.md` and `results/q3_v2_analysis.md`.
 
-### Genuine volunteer collection (BLOCKED)
+### Pen-styles same-dataset comparison (held-out SIM26-30, n=2,500)
+
+| Model | Pair acc |
+|---|---:|
+| A1 Kaggle-printed (reproduction) | 47.04% |
+| A2 font-printed | 67.32% |
+| B synthetic-style trained | 91.36% |
+| B2 pen-styles trained | 97.84% |
+| B3 combined synthetic trained | **99.40%** |
+
+The 88.00% A2 figure in the table above belongs to the synthetic
+SYN026-030 test only and must not be compared against pen-styles
+results; datasets are kept separate throughout.
+
+### Genuine volunteer collection (not in scope)
 
 Genuine writers: **0**. No volunteers were recruited or contacted.
 The local collection app (consent, anonymous ID, reference glyphs for
@@ -153,6 +177,77 @@ form are complete and ready for a genuine 30-writer collection.
 See `docs/glyph_design_feedback.md` - derived from actual confusion
 data on synthetic profiles, with explicit caveats that genuine writer
 evidence is still needed.
+
+### V2 analysis: virtual writers, unseen profiles, leakage (2026-12-25)
+
+SYN001-SYN030 are virtual writers (synthetic style profiles with named
+style descriptors in `results/q3_virtual_writers.json`; NOT human
+volunteers). Diversity measured: same-class cosine similarity within a
+profile 0.842 vs across profiles 0.606 (4,000 sampled pairs each).
+Five completely unseen virtual writers SYN031-SYN035 (neat; fast
+right-slant thin pen; shaky; thick pen; left-slant disconnected,
+500 samples each, never used in training/model selection) give:
+A1 59.80%, A2 84.80%, B **98.60%** (35 errors/2,500). Thin-pen profiles remain hardest: SYN032 (fast thin) A1 4.0%,
+A2 75.8%, B 99.0%; SYN035 (left-slant disconnected thin) A1 4.6%,
+A2 50.6%, B 94.0% (30 of B's 35 unseen errors). Per-profile contact sheets:
+`results/virtual_writers/`; combined gallery:
+`results/q3_virtual_writer_gallery.png`. Leakage checks: 0 exact
+duplicates, 0 profile overlap, no test sample with pixel cosine
+>0.99 to any training sample (`results/q3_v2_leakage_checks.json`).
+Why A1 is ~48%: 323 unique Kaggle glyphs (pairs 44/87 have zero
+training examples), bold photographed print vs thin synthetic
+strokes, no style augmentation, half-width trunk — cross-domain
+table in `results/q3_v2_analysis.md`. Full V2 metrics:
+`results/q3_metrics_v2.json` (V1 `q3_metrics.json` unchanged).
+Collection-app evidence: genuine Chromium screenshots of the shipped
+UI (`assets/q3_consent.png`, `assets/q3_draw_reference_canvas.png`,
+internal test session) plus jsdom DOM interaction test
+(`assets/app_dom_test_log.json`). Genuine writers remain **0**.
+
+![Collection app consent screen](assets/q3_consent.png)
+
+![Collection app drawing screen](assets/q3_draw_reference_canvas.png)
+
+### V2 pen-styles virtual writers: 30 writer profiles, 15,000 samples (2026-12-25)
+
+A user-provided simulated pen-style dataset adds **30 distinct virtual
+writer profiles (SIM01-SIM30), 15,000 samples, writer-independent split**
+(train SIM01-SIM21 10,500 / validation SIM22-SIM25 2,000 / test
+SIM26-SIM30 2,500; 100 pairs x 5 repetitions per profile). Provenance is
+synthetic/simulated — not human-written, zero human participants,
+genuine writers remain **0**; the collection app above is ready for real
+volunteers. Independently verified: 0 missing/mismatched files, all
+64x64 grayscale, 0 exact duplicates (file and pixel SHA-256), no profile
+overlap across splits, no cross-split near-duplicates at pHash Hamming
+<=10/256 (26.25M test-train pairs). Held-out test writer profiles
+SIM26-SIM30 (n=2,500), unseen by A1/A2/B: A1 Kaggle printed 47.04%,
+A2 font printed 67.32%, B synthetic-trained 91.36%, and **B2
+pen-styles-trained 97.84%** (exact Model B recipe fine-tuned on
+SIM01-SIM21, validation SIM22-SIM25; `models/gole_q3_b2_penstyles.keras`).
+Profile-wise B2: SIM26 97.8%, SIM27 99.6%, SIM28 99.8%, SIM29 93.0%,
+SIM30 99.0%; SIM26 is hardest for non-pen-trained models (B 61.8%).
+B2 cross-dataset: our SYN026-SYN030 97.64%, unseen SYN031-SYN035 98.64%
+(V1 synthetic numbers kept separate, not merged). B2 residual errors are
+modifier-only (51/54), top confusions 25->26 and 75->76 (modifier
+5->6: 22 of 54 errors). Six modifier-5/6 improvement candidates were
+then tried with validation-only selection (test evaluated once per
+candidate): calibration/logit bias, modifier class weighting, focal
+loss, targeted augmentation, longer regularised training, and combined
+synthetic training. The adopted **Model B3**
+(`models/gole_q3_b3_combined_synth.keras`, B2 recipe on pen-styles
+train SIM01-SIM21 + our SYN001-SYN021 train profiles, validation
+SIM22-SIM25) had the best validation accuracy (99.95% vs B2 99.70%)
+and **held-out test 99.40%** (15 errors; modifier 5->6 confusions
+22 -> 1, 6->5 unchanged at 1; profile-wise SIM26 98.0%, SIM27 99.8%,
+SIM28 100%, SIM29 99.8%, SIM30 99.4%). B3 cross-dataset:
+SYN026-SYN030 99.68%, unseen SYN031-SYN035 99.92%. B2 remains the
+pen-styles-only ablation; full attempts table in
+`docs/pen_styles_virtual_writers.md`. Licence: the
+zip's Gole Community Licence v1.0 does not clearly grant republication
+of the transformed sample images, so the dataset/sheets/sample images
+are **not** redistributed here — aggregate metrics/figures only
+(`results/q3_penstyles_metrics.json`, `results/q3_penstyles_*.png`,
+`docs/pen_styles_virtual_writers.md`).
 
 ## Limitations
 
