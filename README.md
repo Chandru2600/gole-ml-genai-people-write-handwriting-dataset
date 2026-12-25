@@ -90,18 +90,33 @@ python scripts/q3_penstyles.py       # pen-styles virtual-writer verification,
                                      #   not redistributed; see docs)
 python scripts/q3_modifier56_experiments.py
                                      # modifier 5-vs-6 candidates -> B3
-                                     #   (same dataset requirement)
+                                     #   (same dataset requirement;
+                                     #   writes results/q3mod56/)
+python scripts/q3_modifier56_integrate.py
+                                     # adopt B3 into metrics/figures
+python scripts/q3_virtual_writers.py # SYN031-035 unseen profiles + eval
+python scripts/q3_v2_analysis.py     # V2 confusion/leakage analysis
+python scripts/make_virtual_writer_sheets.py
+                                     # per-profile contact sheets + gallery
 ```
 
 `scripts/train_q3.py` also needs the Kaggle glyph dataset
-(`data/kaggle_glyphs.npz`, from the Q1/Q2 glyph generation step) and a
-font-printed model (`models/gole_two_head_fontonly.keras`); see
+(`data/kaggle_glyphs.npz`, extracted glyphs from the Kaggle download;
+not redistributed). The font-printed model
+(`models/gole_two_head_fontonly.keras`, Model A2) is included in this
+repo - see `models/README.md` for provenance of every model file; see
 `docs/dataset_card.md` for inputs, splits (train/validation/test =
 21/4/5 synthetic profiles), and reproducibility. To run the collection
 app, serve `app/` statically (it is fully offline) — but only after
 the coordinator completes the consent form's bracketed items
 (contact channel, licence confirmation). Do not collect from real
 people before that.
+
+Every script accepts `--help` and repo-relative `--data-dir` /
+`--models-dir` / `--results-dir` style options where relevant; when a
+non-redistributed input (Kaggle glyphs, pen-styles dataset, official
+font) is absent, the script prints setup instructions and exits
+without a traceback instead of failing mid-run.
 
 ## Repository structure
 
