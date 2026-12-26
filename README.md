@@ -1,5 +1,9 @@
 # Gole ML — People Write: Handwriting Dataset (Q3)
 
+## [Gole Studio 1.1 for Android](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio)
+
+Draw a Gole symbol, check the prediction and export local samples. The drawing model was trained on simulated styles. [Installation and source code](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio).
+
 ## Dataset Preview
 
 [Reference glyphs, collection screens, style settings and confusion analysis](sample_dataset/README.md)
